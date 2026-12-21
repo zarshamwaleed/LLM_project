@@ -179,3 +179,17 @@ Writes the report figures (`report/figures/`: CPT loss curves per run, the RQ1 U
 judge scores with 95% bootstrap CIs, SFT loss curves), every results table (`results/final/summary.md`), and
 `results/final/failure_candidates.md`: S1 answers flagged for wrong language, truncation, repetition or a low judge
 score, to annotate for the failure-case analysis. Missing runs are skipped, so it can be rerun at any stage.
+
+## M7: Hugging Face Hub + demo
+
+```powershell
+.\.venv\Scripts\python.exe app\app.py      # local demo at http://127.0.0.1:7860 (uses models/sft_S1/merged if present)
+hf auth login                              # or set HF_TOKEN (write access)
+.\.venv\Scripts\python.exe -m src.release.push_to_hub --user <hf-username> --dry-run   # preview the model cards
+.\.venv\Scripts\python.exe -m src.release.push_to_hub --user <hf-username>             # models + Space, private
+```
+
+Publishes the merged CPT model, the merged chat model (S1), its LoRA adapter and a Gradio Space (`app/`, CPU) whose
+`MODEL_ID` points at the chat model. Repos are created **private**; switch them to public on the Hub (or pass `--public`)
+when you are ready to share. Model cards are generated from the results tables. Licence: CC BY-NC-SA 4.0
+(non-commercial training data).

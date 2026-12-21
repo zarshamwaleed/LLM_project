@@ -87,3 +87,15 @@ def test_summaries():
     assert s["all"]["overall"] == 3.0 and s["qa/ur"]["overall"] == 4.0
     p = summarise_pairs(items, [{"winner": "S1"}, {"winner": "tie"}], "S1", "S2")
     assert p["all"]["S1_win_rate"] == 0.75
+
+
+# ---------------------------------------------------------------- demo (M7)
+def test_demo_system_prompt_matches_training_config():
+    import ast
+
+    from src.common.config import get, load_config
+
+    tree = ast.parse(open("app/app.py", encoding="utf-8").read())
+    value = next(ast.literal_eval(node.value) for node in tree.body
+                 if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "SYSTEM_PROMPT")
+    assert value == get(load_config("configs/base.yaml"), "chat.system_prompt").strip()
