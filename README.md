@@ -16,7 +16,7 @@ The full plan, module list and experiment matrix are in [PLAN.md](PLAN.md).
 | M5 | Supervised fine-tuning (CPT→SFT and direct SFT) | code + Kaggle notebook done, smoke-tested; runs pending (Kaggle) |
 | M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | analysis code done (tested on synthetic data); waits for Kaggle results |
 | M7 | Hugging Face Hub release + Gradio demo | |
-| M8 | Technical report | |
+| M8 | Technical report | draft in `report/report.md` (sections 1-4 complete; results [TBD] after Kaggle runs) |
 
 ## Layout
 
