@@ -1,0 +1,27 @@
+# Environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+.ipynb_checkpoints/
+.env
+
+# Large artefacts (kept out of git; see README for where they live)
+data/
+models/
+outputs/
+runs/
+wandb/
+*.safetensors
+*.pt
+*.bin
+*.arrow
+
+# Assignment 1: code and docs are tracked, data and environment are not
+LLM_assignment1/.venv/
+LLM_assignment1/data/
+LLM_assignment1/dist/
+
+# Course handout (not ours to redistribute)
+Semester Project.pdf

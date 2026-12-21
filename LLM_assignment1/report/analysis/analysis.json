@@ -1,0 +1,1599 @@
+{
+ "q1": {
+  "merges": [
+   {
+    "merge": 1,
+    "id": 257,
+    "left": "\\xd8",
+    "right": "\\xa7",
+    "token": "ا",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 2,
+    "id": 258,
+    "left": "\\xdb",
+    "right": "\\x8c",
+    "token": "ی",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 3,
+    "id": 259,
+    "left": " ",
+    "right": "\\xd8",
+    "token": " \\xd8",
+    "bytes": 2,
+    "valid_utf8": false,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 4,
+    "id": 260,
+    "left": " ",
+    "right": "\\xd9",
+    "token": " \\xd9",
+    "bytes": 2,
+    "valid_utf8": false,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 5,
+    "id": 261,
+    "left": "\\xda",
+    "right": "\\xa9",
+    "token": "ک",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 6,
+    "id": 262,
+    "left": "\\xd8",
+    "right": "\\xb1",
+    "token": "ر",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 7,
+    "id": 263,
+    "left": "\\xd9",
+    "right": "\\x88",
+    "token": "و",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 8,
+    "id": 264,
+    "left": "\\xdb",
+    "right": "\\x81",
+    "token": "ہ",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 9,
+    "id": 265,
+    "left": "\\xdb",
+    "right": "\\x92",
+    "token": "ے",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 10,
+    "id": 266,
+    "left": " ",
+    "right": "ک",
+    "token": " ک",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 11,
+    "id": 267,
+    "left": "\\xd9",
+    "right": "\\x86",
+    "token": "ن",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 12,
+    "id": 268,
+    "left": "ا",
+    "right": "\\xd8",
+    "token": "\\xd8\\xa7\\xd8",
+    "bytes": 3,
+    "valid_utf8": false,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 13,
+    "id": 269,
+    "left": "\\xd9",
+    "right": "\\x84",
+    "token": "ل",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 14,
+    "id": 270,
+    "left": "\\xd9",
+    "right": "\\x85",
+    "token": "م",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 15,
+    "id": 271,
+    "left": " \\xd9",
+    "right": "\\x85",
+    "token": " م",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 16,
+    "id": 272,
+    "left": "\\xda",
+    "right": "\\xba",
+    "token": "ں",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 17,
+    "id": 273,
+    "left": " ",
+    "right": "ا",
+    "token": " ا",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 18,
+    "id": 274,
+    "left": "\\xd8",
+    "right": "\\xaa",
+    "token": "ت",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 19,
+    "id": 275,
+    "left": " ",
+    "right": "ہ",
+    "token": " ہ",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 20,
+    "id": 276,
+    "left": "ی",
+    "right": "ں",
+    "token": "یں",
+    "bytes": 4,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 21,
+    "id": 277,
+    "left": "\\xda",
+    "right": "\\xbe",
+    "token": "ھ",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 22,
+    "id": 278,
+    "left": " \\xd8",
+    "right": "\\xb3",
+    "token": " س",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 23,
+    "id": 279,
+    "left": "\\xd8",
+    "right": "\\xb3",
+    "token": "س",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 24,
+    "id": 280,
+    "left": "\\xd8",
+    "right": "\\xaf",
+    "token": "د",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 25,
+    "id": 281,
+    "left": " \\xd8",
+    "right": "\\xa8",
+    "token": " ب",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 26,
+    "id": 282,
+    "left": "\\xda",
+    "right": "\\xaf",
+    "token": "گ",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 27,
+    "id": 283,
+    "left": "\\xdb",
+    "right": "\\x94",
+    "token": "۔",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 28,
+    "id": 284,
+    "left": "\\xd8",
+    "right": "\\xa8",
+    "token": "ب",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 29,
+    "id": 285,
+    "left": "و",
+    "right": "ر",
+    "token": "ور",
+    "bytes": 4,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 30,
+    "id": 286,
+    "left": " ک",
+    "right": "ی",
+    "token": " کی",
+    "bytes": 5,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 31,
+    "id": 287,
+    "left": " \\xd8",
+    "right": "\\xaa",
+    "token": " ت",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 32,
+    "id": 288,
+    "left": " \\xd9",
+    "right": "\\x86",
+    "token": " ن",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 33,
+    "id": 289,
+    "left": " ک",
+    "right": "ے",
+    "token": " کے",
+    "bytes": 5,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 34,
+    "id": 290,
+    "left": " \\xd9",
+    "right": "\\xbe",
+    "token": " پ",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 35,
+    "id": 291,
+    "left": " ",
+    "right": "\\xd8\\xa7\\xd8",
+    "token": " \\xd8\\xa7\\xd8",
+    "bytes": 4,
+    "valid_utf8": false,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 36,
+    "id": 292,
+    "left": "ا",
+    "right": "ن",
+    "token": "ان",
+    "bytes": 4,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 37,
+    "id": 293,
+    "left": " \\xd8",
+    "right": "\\xac",
+    "token": " ج",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 38,
+    "id": 294,
+    "left": " م",
+    "right": "یں",
+    "token": " میں",
+    "bytes": 7,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 39,
+    "id": 295,
+    "left": "ا",
+    "right": "ر",
+    "token": "ار",
+    "bytes": 4,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 40,
+    "id": 296,
+    "left": "\\xd9",
+    "right": "\\xb9",
+    "token": "ٹ",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 41,
+    "id": 297,
+    "left": "\\xd9",
+    "right": "\\x82",
+    "token": "ق",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 42,
+    "id": 298,
+    "left": " ہ",
+    "right": "ے",
+    "token": " ہے",
+    "bytes": 5,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 43,
+    "id": 299,
+    "left": " \\xd8",
+    "right": "\\xaf",
+    "token": " د",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 44,
+    "id": 300,
+    "left": "\\xd8",
+    "right": "\\xb9",
+    "token": "ع",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 45,
+    "id": 301,
+    "left": " \\xd9",
+    "right": "\\x88",
+    "token": " و",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 46,
+    "id": 302,
+    "left": "\\xd9",
+    "right": "\\x81",
+    "token": "ف",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 47,
+    "id": 303,
+    "left": " ا",
+    "right": "ور",
+    "token": " اور",
+    "bytes": 7,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 48,
+    "id": 304,
+    "left": "\\xda",
+    "right": "\\x86",
+    "token": "چ",
+    "bytes": 2,
+    "valid_utf8": true,
+    "two_byte_letter": true
+   },
+   {
+    "merge": 49,
+    "id": 305,
+    "left": " \\xd8",
+    "right": "\\xb1",
+    "token": " ر",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 50,
+    "id": 306,
+    "left": " \\xd8\\xa7\\xd8",
+    "right": "\\xb3",
+    "token": " اس",
+    "bytes": 5,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 5000,
+    "id": 5256,
+    "left": " خ",
+    "right": "اں",
+    "token": " خاں",
+    "bytes": 7,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 10000,
+    "id": 10256,
+    "left": " 8",
+    "right": "7",
+    "token": " 87",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 15000,
+    "id": 15256,
+    "left": " گ",
+    "right": "ٹھ",
+    "token": " گٹھ",
+    "bytes": 7,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 20000,
+    "id": 20256,
+    "left": "گ",
+    "right": "ند",
+    "token": "گند",
+    "bytes": 6,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 25000,
+    "id": 25256,
+    "left": "ur",
+    "right": "t",
+    "token": "urt",
+    "bytes": 3,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 30000,
+    "id": 30256,
+    "left": " آ",
+    "right": "تاہے",
+    "token": " آتاہے",
+    "bytes": 11,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 35000,
+    "id": 35256,
+    "left": " پار",
+    "right": "سل",
+    "token": " پارسل",
+    "bytes": 11,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 40000,
+    "id": 40256,
+    "left": "اگ",
+    "right": "نی",
+    "token": "اگنی",
+    "bytes": 8,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 45000,
+    "id": 45256,
+    "left": "\\xe2",
+    "right": "\\x98",
+    "token": "\\xe2\\x98",
+    "bytes": 2,
+    "valid_utf8": false,
+    "two_byte_letter": false
+   },
+   {
+    "merge": 49743,
+    "id": 49999,
+    "left": " پیش",
+    "right": "یاں",
+    "token": " پیشیاں",
+    "bytes": 13,
+    "valid_utf8": true,
+    "two_byte_letter": false
+   }
+  ],
+  "first_whole_word": {
+   "merge": 30,
+   "token": " کی",
+   "corpus_count": 40283
+  },
+  "first_multi_letter_word": {
+   "merge": 30,
+   "token": " کی",
+   "corpus_count": 40283
+  },
+  "longest": [
+   {
+    "id": 18292,
+    "bytes": 29,
+    "token": " انسائیکلوپیڈیا"
+   },
+   {
+    "id": 29146,
+    "bytes": 29,
+    "token": " انٹرکانٹینینٹل"
+   },
+   {
+    "id": 7367,
+    "bytes": 27,
+    "token": " انانکارپوریٹڈ"
+   },
+   {
+    "id": 28682,
+    "bytes": 27,
+    "token": " خیبرپختونخواہ"
+   },
+   {
+    "id": 10170,
+    "bytes": 25,
+    "token": " خیبرپختونخوا"
+   },
+   {
+    "id": 13779,
+    "bytes": 25,
+    "token": " ایسٹروفیزیکل"
+   },
+   {
+    "id": 23381,
+    "bytes": 25,
+    "token": " نارتھمبرلینڈ"
+   },
+   {
+    "id": 31422,
+    "bytes": 25,
+    "token": " ٹرانسپورٹیشن"
+   },
+   {
+    "id": 33359,
+    "bytes": 25,
+    "token": " امیرالمومنین"
+   },
+   {
+    "id": 39169,
+    "bytes": 25,
+    "token": " دارالحکومتوں"
+   },
+   {
+    "id": 42209,
+    "bytes": 25,
+    "token": " امیرالمؤمنین"
+   },
+   {
+    "id": 43323,
+    "bytes": 25,
+    "token": " ہارٹفورڈشائر"
+   },
+   {
+    "id": 44500,
+    "bytes": 25,
+    "token": " کوندینامارکا"
+   },
+   {
+    "id": 49636,
+    "bytes": 25,
+    "token": " انفرااسٹرکچر"
+   },
+   {
+    "id": 23966,
+    "bytes": 24,
+    "token": "خیبرپختونخوا"
+   },
+   {
+    "id": 9365,
+    "bytes": 23,
+    "token": " میٹروپولیٹن"
+   },
+   {
+    "id": 9595,
+    "bytes": 23,
+    "token": " مینوفیکچررز"
+   },
+   {
+    "id": 10487,
+    "bytes": 23,
+    "token": " یونیورسٹیوں"
+   },
+   {
+    "id": 13622,
+    "bytes": 23,
+    "token": " مائیکروسافٹ"
+   },
+   {
+    "id": 14872,
+    "bytes": 23,
+    "token": " طاہرالقادری"
+   }
+  ],
+  "counts": {
+   "valid_utf8_tokens": 49661,
+   "invalid_utf8_tokens": 82,
+   "two_byte_letters_in_first_50": 23,
+   "invalid_in_first_50": 4
+  }
+ },
+ "q2": {
+  "test_set": {
+   "words": 1501710,
+   "chars": 7074202,
+   "bytes": 12443670,
+   "urdu_bpe": {
+    "tokens": 1788949,
+    "tokens_per_word": 1.191,
+    "bytes_per_token": 6.956
+   },
+   "gpt2": {
+    "tokens": 8889033,
+    "tokens_per_word": 5.919,
+    "bytes_per_token": 1.4
+   },
+   "o200k_base": {
+    "tokens": 2442744,
+    "tokens_per_word": 1.627,
+    "bytes_per_token": 5.094
+   },
+   "documents": 6873
+  },
+  "inputs": {
+   "news": {
+    "text": "وفاقی حکومت نے آئندہ مالی سال کے بجٹ میں تعلیم اور صحت کے شعبوں کے لیے اضافی فنڈز مختص کرنے کا اعلان کیا ہے۔ وزیرِ خزانہ نے قومی اسمبلی میں خطاب کرتے ہوئے کہا کہ مہنگائی پر قابو پانا حکومت کی اولین ترجیح ہے۔",
+    "words": 44,
+    "chars": 207,
+    "bytes": 371,
+    "urdu_bpe": {
+     "tokens": 46,
+     "tokens_per_word": 1.045
+    },
+    "gpt2": {
+     "tokens": 268,
+     "tokens_per_word": 6.091
+    },
+    "o200k_base": {
+     "tokens": 63,
+     "tokens_per_word": 1.432
+    }
+   },
+   "poetry": {
+    "text": "ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے\nبہت نکلے مرے ارمان لیکن پھر بھی کم نکلے\nنکلنا خلد سے آدم کا سنتے آئے ہیں لیکن\nبہت بے آبرو ہو کر ترے کوچے سے ہم نکلے",
+    "words": 37,
+    "chars": 158,
+    "bytes": 280,
+    "urdu_bpe": {
+     "tokens": 41,
+     "tokens_per_word": 1.108
+    },
+    "gpt2": {
+     "tokens": 209,
+     "tokens_per_word": 5.649
+    },
+    "o200k_base": {
+     "tokens": 62,
+     "tokens_per_word": 1.676
+    }
+   },
+   "urdu_english": {
+    "text": "آج کی meeting میں ہم نے project کی deadline اور budget پر بات کی، manager نے کہا کہ final report Friday تک submit کرنی ہے اور presentation کی slides بھی update کرنی ہیں۔",
+    "words": 33,
+    "chars": 169,
+    "bytes": 224,
+    "urdu_bpe": {
+     "tokens": 55,
+     "tokens_per_word": 1.667
+    },
+    "gpt2": {
+     "tokens": 119,
+     "tokens_per_word": 3.606
+    },
+    "o200k_base": {
+     "tokens": 38,
+     "tokens_per_word": 1.152
+    }
+   },
+   "roman_urdu": {
+    "text": "Aap kaise hain? Main theek hoon, shukriya. Kal hum bazaar jayenge aur kuch kitabein khareedenge, phir shaam ko chai peeyenge.",
+    "words": 20,
+    "chars": 125,
+    "bytes": 125,
+    "urdu_bpe": {
+     "tokens": 58,
+     "tokens_per_word": 2.9
+    },
+    "gpt2": {
+     "tokens": 48,
+     "tokens_per_word": 2.4
+    },
+    "o200k_base": {
+     "tokens": 43,
+     "tokens_per_word": 2.15
+    }
+   },
+   "numbers_dates": {
+    "text": "14 اگست 1947 کو پاکستان معرضِ وجود میں آیا۔ مالی سال 2025-26 کے بجٹ کا حجم 17,573 ارب روپے ہے اور شرحِ سود 11.5 فیصد ہے۔ رابطہ نمبر: 0300-1234567، تاریخ: 23/03/2026",
+    "words": 31,
+    "chars": 164,
+    "bytes": 251,
+    "urdu_bpe": {
+     "tokens": 51,
+     "tokens_per_word": 1.645
+    },
+    "gpt2": {
+     "tokens": 161,
+     "tokens_per_word": 5.194
+    },
+    "o200k_base": {
+     "tokens": 65,
+     "tokens_per_word": 2.097
+    }
+   },
+   "diacritics": {
+    "text": "مُحَبَّت کی کوئی زُبان نہیں ہوتی، یہ دِل سے دِل تک پَہُنچتی ہے۔ عِلْم حاصِل کرنا ہر مُسَلمان پر فَرْض ہے۔",
+    "words": 21,
+    "chars": 105,
+    "bytes": 190,
+    "urdu_bpe": {
+     "tokens": 37,
+     "tokens_per_word": 1.762
+    },
+    "gpt2": {
+     "tokens": 137,
+     "tokens_per_word": 6.524
+    },
+    "o200k_base": {
+     "tokens": 48,
+     "tokens_per_word": 2.286
+    }
+   },
+   "names": {
+    "text": "محمد علی جناح، علامہ محمد اقبال، فیض احمد فیض، بے نظیر بھٹو، عبدالستار ایدھی، ملالہ یوسفزئی اور جہانگیر ترین پاکستان کی معروف شخصیات ہیں۔",
+    "words": 24,
+    "chars": 137,
+    "bytes": 251,
+    "urdu_bpe": {
+     "tokens": 30,
+     "tokens_per_word": 1.25
+    },
+    "gpt2": {
+     "tokens": 174,
+     "tokens_per_word": 7.25
+    },
+    "o200k_base": {
+     "tokens": 49,
+     "tokens_per_word": 2.042
+    }
+   }
+  }
+ },
+ "q3": {
+  "roman_urdu": {
+   "text": "Aap kaise hain? Main theek hoon, shukriya. Kal hum bazaar jayenge aur kuch kitabein khareedenge, phir shaam ko chai peeyenge.",
+   "normalised": true,
+   "words": 20,
+   "chars": 125,
+   "bytes": 125,
+   "urdu_bpe": {
+    "tokens": 58,
+    "tokens_per_word": 2.9
+   },
+   "gpt2": {
+    "tokens": 48,
+    "tokens_per_word": 2.4
+   },
+   "o200k_base": {
+    "tokens": 43,
+    "tokens_per_word": 2.15
+   },
+   "pieces": [
+    "A",
+    "ap",
+    " ",
+    "ka",
+    "ise",
+    " h",
+    "ain",
+    "?",
+    " Main",
+    " the",
+    "ek",
+    " h",
+    "oon",
+    ",",
+    " sh",
+    "uk",
+    "ri",
+    "ya",
+    ".",
+    " Kal",
+    " h",
+    "um",
+    " b",
+    "aza",
+    "ar",
+    " j",
+    "ay",
+    "en",
+    "ge",
+    " a",
+    "ur",
+    " k",
+    "uch",
+    " k",
+    "it",
+    "abe",
+    "in",
+    " k",
+    "har",
+    "e",
+    "eden",
+    "ge",
+    ",",
+    " p",
+    "hi",
+    "r",
+    " s",
+    "ha",
+    "am",
+    " k",
+    "o",
+    " ch",
+    "ai",
+    " pe",
+    "ey",
+    "en",
+    "ge",
+    "."
+   ]
+  },
+  "unnormalised_arabic_codepoints": {
+   "text": "يہ كتاب ميرے بھائي کي ہے، اس ميں بہت سے اچھے قصے ہيں۔",
+   "normalised": false,
+   "words": 13,
+   "chars": 53,
+   "bytes": 94,
+   "urdu_bpe": {
+    "tokens": 32,
+    "tokens_per_word": 2.462
+   },
+   "gpt2": {
+    "tokens": 69,
+    "tokens_per_word": 5.308
+   },
+   "o200k_base": {
+    "tokens": 23,
+    "tokens_per_word": 1.769
+   },
+   "pieces": [
+    "\\xd9",
+    "\\x8a",
+    "ہ",
+    " \\xd9",
+    "\\x83",
+    "تاب",
+    " م",
+    "\\xd9",
+    "\\x8a",
+    "رے",
+    " بھائ",
+    "\\xd9",
+    "\\x8a",
+    " ک",
+    "\\xd9",
+    "\\x8a",
+    " ہے",
+    "،",
+    " اس",
+    " م",
+    "\\xd9",
+    "\\x8a",
+    "ں",
+    " بہت",
+    " سے",
+    " اچھے",
+    " قصے",
+    " ہ",
+    "\\xd9",
+    "\\x8a",
+    "ں",
+    "۔"
+   ]
+  },
+  "quranic_arabic_with_harakat": {
+   "text": "بِسْمِ اللّٰہِ الرَّحْمٰنِ الرَّحِیْمِ ۝ اَلْحَمْدُ لِلّٰہِ رَبِّ الْعٰلَمِیْنَ ۝ الرَّحْمٰنِ الرَّحِیْمِ ۝ مٰلِکِ یَوْمِ الدِّیْنِ",
+   "normalised": true,
+   "words": 16,
+   "chars": 131,
+   "bytes": 247,
+   "urdu_bpe": {
+    "tokens": 46,
+    "tokens_per_word": 2.875
+   },
+   "gpt2": {
+    "tokens": 147,
+    "tokens_per_word": 9.188
+   },
+   "o200k_base": {
+    "tokens": 89,
+    "tokens_per_word": 5.562
+   },
+   "pieces": [
+    "ب",
+    "ِس",
+    "ْمِ",
+    " اللّٰہِ",
+    " الرَّح",
+    "ْ",
+    "مٰن",
+    "ِ",
+    " الرَّح",
+    "ِی",
+    "ْمِ",
+    " \\xdb",
+    "\\x9d",
+    " ا",
+    "َلْ",
+    "ح",
+    "َمْ",
+    "دُ",
+    " لِل",
+    "ّ",
+    "ٰہِ",
+    " رَبِّ",
+    " الْع",
+    "ٰل",
+    "َم",
+    "ِیْنَ",
+    " \\xdb",
+    "\\x9d",
+    " الرَّح",
+    "ْ",
+    "مٰن",
+    "ِ",
+    " الرَّح",
+    "ِی",
+    "ْمِ",
+    " \\xdb",
+    "\\x9d",
+    " م",
+    "ٰل",
+    "ِک",
+    "ِ",
+    " ی",
+    "َوْمِ",
+    " الد",
+    "ِّی",
+    "ْنِ"
+   ]
+  },
+  "pashto": {
+   "text": "زہ پہ کابل کې اوسېږم او ہرہ ورځ ښوونځی تہ ځم. زموږ ښوونکی ډېر مہربانہ دی.",
+   "normalised": true,
+   "words": 16,
+   "chars": 73,
+   "bytes": 129,
+   "urdu_bpe": {
+    "tokens": 43,
+    "tokens_per_word": 2.688
+   },
+   "gpt2": {
+    "tokens": 96,
+    "tokens_per_word": 6.0
+   },
+   "o200k_base": {
+    "tokens": 30,
+    "tokens_per_word": 1.875
+   },
+   "pieces": [
+    "زہ",
+    " پہ",
+    " کابل",
+    " ک",
+    "ې",
+    " اوس",
+    "ې",
+    "\\xda",
+    "\\x96",
+    "م",
+    " او",
+    " ہ",
+    "رہ",
+    " ور",
+    "\\xda",
+    "\\x81",
+    " \\xda",
+    "\\x9a",
+    "وون",
+    "\\xda",
+    "\\x81",
+    "ی",
+    " تہ",
+    " \\xda",
+    "\\x81",
+    "م",
+    ".",
+    " ز",
+    "مو",
+    "\\xda",
+    "\\x96",
+    " \\xda",
+    "\\x9a",
+    "و",
+    "ونکی",
+    " \\xda",
+    "\\x89",
+    "ې",
+    "ر",
+    " مہر",
+    "بانہ",
+    " دی",
+    "."
+   ]
+  },
+  "english_technical": {
+   "text": "The transformer uses multi-head self-attention with rotary positional embeddings and a SwiGLU feed-forward network.",
+   "normalised": true,
+   "words": 14,
+   "chars": 115,
+   "bytes": 115,
+   "urdu_bpe": {
+    "tokens": 48,
+    "tokens_per_word": 3.429
+   },
+   "gpt2": {
+    "tokens": 28,
+    "tokens_per_word": 2.0
+   },
+   "o200k_base": {
+    "tokens": 21,
+    "tokens_per_word": 1.5
+   },
+   "pieces": [
+    "The",
+    " trans",
+    "for",
+    "mer",
+    " ",
+    "use",
+    "s",
+    " m",
+    "ult",
+    "i",
+    "-",
+    "he",
+    "ad",
+    " se",
+    "l",
+    "f",
+    "-",
+    "att",
+    "ent",
+    "ion",
+    " with",
+    " ro",
+    "t",
+    "ary",
+    " p",
+    "os",
+    "ition",
+    "al",
+    " ",
+    "emb",
+    "ed",
+    "d",
+    "ings",
+    " and",
+    " a",
+    " Sw",
+    "i",
+    "G",
+    "L",
+    "U",
+    " fe",
+    "ed",
+    "-",
+    "for",
+    "ward",
+    " net",
+    "work",
+    "."
+   ]
+  },
+  "long_numbers": {
+   "text": "شناختی کارڈ نمبر 35202-1234567-1 اور اکاؤنٹ نمبر 0123456789012345 ہے، رقم 98,765,432.10 روپے۔",
+   "normalised": true,
+   "words": 12,
+   "chars": 93,
+   "bytes": 131,
+   "urdu_bpe": {
+    "tokens": 35,
+    "tokens_per_word": 2.917
+   },
+   "gpt2": {
+    "tokens": 82,
+    "tokens_per_word": 6.833
+   },
+   "o200k_base": {
+    "tokens": 40,
+    "tokens_per_word": 3.333
+   },
+   "pieces": [
+    "شن",
+    "اختی",
+    " کارڈ",
+    " نمبر",
+    " 35",
+    "202",
+    "-",
+    "12",
+    "345",
+    "67",
+    "-",
+    "1",
+    " اور",
+    " اکاؤنٹ",
+    " نمبر",
+    " 0",
+    "12",
+    "34",
+    "56",
+    "78",
+    "90",
+    "12",
+    "345",
+    " ہے",
+    "،",
+    " رقم",
+    " 98",
+    ",",
+    "765",
+    ",",
+    "432",
+    ".",
+    "10",
+    " روپے",
+    "۔"
+   ]
+  }
+ },
+ "examples": {
+  "news": [
+   "وفاقی",
+   " حکومت",
+   " نے",
+   " آئندہ",
+   " مالی",
+   " سال",
+   " کے",
+   " بجٹ",
+   " میں",
+   " تعلیم",
+   " اور",
+   " صحت",
+   " کے",
+   " شعبوں",
+   " کے",
+   " لیے",
+   " اضافی",
+   " فنڈز",
+   " مختص",
+   " کرنے",
+   " کا",
+   " اعلان",
+   " کیا",
+   " ہے",
+   "۔",
+   " وزیرِ",
+   " خزانہ",
+   " نے",
+   " قومی",
+   " اسمبلی",
+   " میں",
+   " خطاب",
+   " کرتے",
+   " ہوئے",
+   " کہا",
+   " کہ",
+   " مہنگائی",
+   " پر",
+   " قابو",
+   " پانا",
+   " حکومت",
+   " کی",
+   " اولین",
+   " ترجیح",
+   " ہے",
+   "۔"
+  ],
+  "poetry": [
+   "ہزاروں",
+   " خواہشیں",
+   " ایسی",
+   " کہ",
+   " ہر",
+   " خواہش",
+   " پہ",
+   " دم",
+   " نکلے",
+   "\n",
+   "بہت",
+   " نکلے",
+   " مرے",
+   " ارمان",
+   " لیکن",
+   " پھر",
+   " بھی",
+   " کم",
+   " نکلے",
+   "\n",
+   "نکل",
+   "نا",
+   " خلد",
+   " سے",
+   " آدم",
+   " کا",
+   " سنتے",
+   " آئے",
+   " ہیں",
+   " لیکن",
+   "\n",
+   "بہت",
+   " بے",
+   " آبرو",
+   " ہو",
+   " کر",
+   " ترے",
+   " کوچے",
+   " سے",
+   " ہم",
+   " نکلے"
+  ],
+  "urdu_english": [
+   "آج",
+   " کی",
+   " m",
+   "eet",
+   "ing",
+   " میں",
+   " ہم",
+   " نے",
+   " pro",
+   "ject",
+   " کی",
+   " de",
+   "ad",
+   "line",
+   " اور",
+   " b",
+   "ud",
+   "g",
+   "et",
+   " پر",
+   " بات",
+   " کی",
+   "،",
+   " manager",
+   " نے",
+   " کہا",
+   " کہ",
+   " f",
+   "inal",
+   " re",
+   "port",
+   " F",
+   "rid",
+   "ay",
+   " تک",
+   " sub",
+   "mit",
+   " کرنی",
+   " ہے",
+   " اور",
+   " p",
+   "res",
+   "ent",
+   "ation",
+   " کی",
+   " sl",
+   "id",
+   "es",
+   " بھی",
+   " up",
+   "d",
+   "ate",
+   " کرنی",
+   " ہیں",
+   "۔"
+  ],
+  "roman_urdu": [
+   "A",
+   "ap",
+   " ",
+   "ka",
+   "ise",
+   " h",
+   "ain",
+   "?",
+   " Main",
+   " the",
+   "ek",
+   " h",
+   "oon",
+   ",",
+   " sh",
+   "uk",
+   "ri",
+   "ya",
+   ".",
+   " Kal",
+   " h",
+   "um",
+   " b",
+   "aza",
+   "ar",
+   " j",
+   "ay",
+   "en",
+   "ge",
+   " a",
+   "ur",
+   " k",
+   "uch",
+   " k",
+   "it",
+   "abe",
+   "in",
+   " k",
+   "har",
+   "e",
+   "eden",
+   "ge",
+   ",",
+   " p",
+   "hi",
+   "r",
+   " s",
+   "ha",
+   "am",
+   " k",
+   "o",
+   " ch",
+   "ai",
+   " pe",
+   "ey",
+   "en",
+   "ge",
+   "."
+  ],
+  "numbers_dates": [
+   "14",
+   " اگست",
+   " 1947",
+   " کو",
+   " پاکستان",
+   " معرضِ",
+   " وجود",
+   " میں",
+   " آیا",
+   "۔",
+   " مالی",
+   " سال",
+   " 2025",
+   "-",
+   "26",
+   " کے",
+   " بجٹ",
+   " کا",
+   " حجم",
+   " 17",
+   ",",
+   "573",
+   " ارب",
+   " روپے",
+   " ہے",
+   " اور",
+   " شرحِ",
+   " سود",
+   " 11",
+   ".",
+   "5",
+   " فیصد",
+   " ہے",
+   "۔",
+   " رابطہ",
+   " نمبر",
+   ":",
+   " 0",
+   "300",
+   "-",
+   "12",
+   "345",
+   "67",
+   "،",
+   " تاریخ",
+   ":",
+   " 23",
+   "/",
+   "03",
+   "/",
+   "2026"
+  ],
+  "diacritics": [
+   "مُ",
+   "ح",
+   "َب",
+   "َّت",
+   " کی",
+   " کوئی",
+   " زُ",
+   "بان",
+   " نہیں",
+   " ہوتی",
+   "،",
+   " یہ",
+   " دِل",
+   " سے",
+   " دِل",
+   " تک",
+   " پ",
+   "َہُ",
+   "نچ",
+   "تی",
+   " ہے",
+   "۔",
+   " عِل",
+   "ْم",
+   " حاص",
+   "ِل",
+   " کرنا",
+   " ہر",
+   " مُس",
+   "َ",
+   "لمان",
+   " پر",
+   " ف",
+   "َرْ",
+   "ض",
+   " ہے",
+   "۔"
+  ],
+  "names": [
+   "محمد",
+   " علی",
+   " جناح",
+   "،",
+   " علامہ",
+   " محمد",
+   " اقبال",
+   "،",
+   " فیض",
+   " احمد",
+   " فیض",
+   "،",
+   " بے",
+   " نظیر",
+   " بھٹو",
+   "،",
+   " عبدالستار",
+   " ایدھی",
+   "،",
+   " ملالہ",
+   " یوسفزئی",
+   " اور",
+   " جہانگیر",
+   " ترین",
+   " پاکستان",
+   " کی",
+   " معروف",
+   " شخصیات",
+   " ہیں",
+   "۔"
+  ]
+ }
+}

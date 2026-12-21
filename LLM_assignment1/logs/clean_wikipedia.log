@@ -1,0 +1,25 @@
+﻿wikipedia: 50,000 docs in, 93 MB kept, 30 s
+wikipedia: 100,000 docs in, 128 MB kept, 50 s
+wikipedia: 150,000 docs in, 186 MB kept, 85 s
+wikipedia: 200,000 docs in, 321 MB kept, 115 s
+wikipedia: 250,000 docs in, 423 MB kept, 184 s
+wikipedia: 300,000 docs in, 448 MB kept, 197 s
+wikipedia: 350,000 docs in, 477 MB kept, 208 s
+wikipedia: 400,000 docs in, 503 MB kept, 217 s
+wikipedia: 450,000 docs in, 519 MB kept, 224 s
+wikipedia: 500,000 docs in, 531 MB kept, 231 s
+wikipedia: 550,000 docs in, 541 MB kept, 238 s
+wikipedia: 600,000 docs in, 548 MB kept, 244 s
+wikipedia: 650,000 docs in, 562 MB kept, 253 s
+wikipedia: 700,000 docs in, 579 MB kept, 264 s
+{
+ "source": "wikipedia",
+ "docs_in": 704534,
+ "docs_out": 553912,
+ "bytes_raw": 2135219234,
+ "bytes_extracted": 620878379,
+ "bytes_normalized": 616299221,
+ "bytes_line_filtered": 602091408,
+ "bytes_doc_filtered": 582352476,
+ "seconds": 266
+}

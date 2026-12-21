@@ -1,0 +1,13 @@
+﻿ufal: 50,000 docs in, 195 MB kept, 21 s
+{
+ "source": "ufal",
+ "docs_in": 76826,
+ "docs_out": 76826,
+ "bytes_raw": 299943742,
+ "bytes_extracted": 299943742,
+ "bytes_normalized": 300081812,
+ "bytes_line_filtered": 300002626,
+ "bytes_doc_filtered": 300002626,
+ "stopped_at_max_mb": 300.0,
+ "seconds": 28
+}

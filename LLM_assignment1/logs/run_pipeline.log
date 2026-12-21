@@ -1,0 +1,272 @@
+﻿=== crawl evidence
+# VOA Urdu crawl summary (own collection evidence)
+
+| Item | Value |
+|---|---|
+| Site | https://www.urduvoa.com (article pages `/a/...`, listed in the site's sitemaps) |
+| Licence | Public domain: VOA-produced text is US-government work |
+| robots.txt | obeyed; copy saved in `data/raw/voa/robots.txt` |
+| Politeness | 1 connection at first, then 4, then 6 (to finish in time); each connection waits >= 1 s between requests; identifying User-Agent; robots.txt sets no crawl delay |
+| Crawl period (UTC) | 2026-10-11 14:15 to 2026-10-11 15:38 (1.4 h) |
+| Requests | 10,893 (2.18 per second) |
+| HTTP statuses | 200: 10,881, error: ConnectionError: 12 |
+| Articles kept | 9,288 (pages with < 200 characters of text skipped) |
+| Article text | 60.3 MB UTF-8 |
+| Article dates | 2023-04-07 to 2025-03-15 |
+    1 s
+=== clean stage 1: voa
+{
+ "source": "voa",
+ "docs_in": 9288,
+ "docs_out": 9200,
+ "bytes_raw": 61410623,
+ "bytes_extracted": 61410623,
+ "bytes_normalized": 61323682,
+ "bytes_line_filtered": 61319875,
+ "bytes_doc_filtered": 60958615,
+ "seconds": 22
+}
+    22 s
+=== clean stage 2: dedup + split
+pass 1: voa done, 9,162 unique docs, 206,704 line entries
+pass 1: wikisource done, 21,018 unique docs, 481,367 line entries
+pass 1: wikipedia done, 574,737 unique docs, 3,008,984 line entries
+pass 1: ufal done, 651,563 unique docs, 5,310,730 line entries
+pass 1: cc100 done, 768,530 unique docs, 6,686,714 line entries
+51,690 lines appear in >= 3 documents
+pass 2: voa: {"docs_in": 9200, "bytes_in": 60958615, "dup_docs": 38, "dup_bytes": 280243, "boilerplate_line_bytes": 365337, "short_docs": 0, "short_bytes": 0, "docs_out": 9162, "bytes_out": 60313035, "words_out": 7258085}
+pass 2: wikisource: {"docs_in": 11868, "bytes_in": 44500645, "dup_docs": 12, "dup_bytes": 143633, "boilerplate_line_bytes": 123250, "short_docs": 10, "short_bytes": 966, "docs_out": 11846, "bytes_out": 44232798, "words_out": 5695146}
+pass 2: wikipedia: {"docs_in": 553912, "bytes_in": 582352476, "dup_docs": 193, "dup_bytes": 108226, "boilerplate_line_bytes": 27628550, "short_docs": 62582, "short_bytes": 8742134, "docs_out": 491137, "bytes_out": 545873630, "words_out": 64673020}
+pass 2: ufal: {"docs_in": 76826, "bytes_in": 300002626, "dup_docs": 0, "dup_bytes": 0, "boilerplate_line_bytes": 325865, "short_docs": 0, "short_bytes": 0, "docs_out": 76826, "bytes_out": 299676761, "words_out": 37677351}
+pass 2: cc100: {"docs_in": 117232, "bytes_in": 350000269, "dup_docs": 265, "dup_bytes": 330426, "boilerplate_line_bytes": 24486127, "short_docs": 1078, "short_bytes": 88225, "docs_out": 115889, "bytes_out": 325095789, "words_out": 38852277}
+{
+ "docs": 704860,
+ "bytes": 1275192013,
+ "words": 154155879,
+ "unique_words": 2349942
+} {
+ "train": 1260130113,
+ "val": 13088035,
+ "test": 12546765
+}
+    130 s
+=== unit tests
+powershell : ......................................
+At line:1 char:335
++ ... ssignment1; powershell -ExecutionPolicy Bypass -File run_pipeline.ps1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (......................................:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 38 tests in 0.306s
+
+OK
+    1 s
+=== fast == reference on 1 MB
+reference merge 100: b'\xd8\xa6\xdb\x8c' count 1095
+reference merge 200: b'\xd8\xb3\xda\xa9' count 362
+reference merge 300: b'\xd8\xb1\xd8\xad' count 218
+reference merge 400: b' \xd9\x81\xd9\x88\xd8\xac' count 154
+reference merge 500: b'\xda\xa9\xd9\x88' count 120
+reference merge 600: b' \xd8\xaa\xd9\x82' count 100
+reference merge 700: b' \xda\xa9\xd8\xa7\xd9\x86' count 83
+reference merge 800: b' \xd8\xae\xdb\x8c\xd8\xa7\xd9\x84' count 71
+reference merge 900: b' \xd9\x82\xd9\x88\xd9\x85\xdb\x8c' count 61
+reference merge 1000: b' \xd9\xbe\xda\xbe\xd8\xb1' count 52
+{
+ "sample_bytes": 1003981,
+ "merges_compared": 1000,
+ "identical": true,
+ "first_difference": null,
+ "fast_seconds": 0.68,
+ "reference_seconds": 200.42,
+ "speedup": 296.7,
+ "roundtrip_ok": true
+}
+    202 s
+=== train tokenizer
+  counted block 0, 33,935 distinct words so far
+  counted block 10, 286,361 distinct words so far
+  counted block 20, 559,680 distinct words so far
+  counted block 30, 736,493 distinct words so far
+  counted block 40, 936,952 distinct words so far
+  counted block 50, 1,139,098 distinct words so far
+  counted block 60, 1,240,294 distinct words so far
+  counted block 70, 1,330,194 distinct words so far
+  counted block 80, 1,415,524 distinct words so far
+  counted block 90, 1,478,766 distinct words so far
+171,947,349 words, 1,486,531 distinct, counted in 58 s
+
+  0%|          | 0/49743 [00:00<?, ?merge/s]
+  0%|          | 1/49743 [00:20<280:35:39, 20.31s/merge]
+  0%|          | 2/49743 [00:37<251:52:25, 18.23s/merge]
+  0%|          | 3/49743 [00:45<187:53:43, 13.60s/merge]
+  0%|          | 4/49743 [00:51<148:24:49, 10.74s/merge]
+  0%|          | 5/49743 [00:58<128:44:55,  9.32s/merge]
+  0%|          | 6/49743 [01:11<147:41:17, 10.69s/merge]
+  0%|          | 7/49743 [01:23<151:56:35, 11.00s/merge]
+  0%|          | 8/49743 [01:28<128:02:51,  9.27s/merge]
+  0%|          | 11/49743 [01:43<92:28:08,  6.69s/merge]
+  0%|          | 13/49743 [01:58<97:15:49,  7.04s/merge]
+  0%|          | 15/49743 [02:04<77:26:38,  5.61s/merge]
+  0%|          | 17/49743 [02:10<67:06:59,  4.86s/merge]
+  0%|          | 20/49743 [02:15<49:17:19,  3.57s/merge]
+  0%|          | 23/49743 [02:24<45:35:32,  3.30s/merge]
+  0%|          | 26/49743 [02:31<40:19:09,  2.92s/merge]
+  0%|          | 36/49743 [02:36<19:34:19,  1.42s/merge]
+  0%|          | 41/49743 [02:41<17:50:52,  1.29s/merge]
+  0%|          | 50/49743 [02:46<13:22:29,  1.03merge/s]
+  0%|          | 56/49743 [02:53<14:24:31,  1.04s/merge]
+  0%|          | 72/49743 [02:58<9:04:34,  1.52merge/s] 
+  0%|          | 90/49743 [03:05<7:11:40,  1.92merge/s]
+  0%|          | 116/49743 [03:10<5:02:05,  2.74merge/s]
+  0%|          | 149/49743 [03:15<3:40:17,  3.75merge/s]
+  0%|          | 177/49743 [03:20<3:13:53,  4.26merge/s]
+  1%|          | 284/49743 [03:25<1:30:36,  9.10merge/s]
+  1%|          | 477/49743 [03:30<47:01, 17.46merge/s]  
+  1%|▏         | 661/49743 [03:35<35:43, 22.90merge/s]
+  2%|▏         | 1082/49743 [03:40<19:55, 40.71merge/s]
+  3%|▎         | 1550/49743 [03:45<14:17, 56.23merge/s]
+  5%|▍         | 2325/49743 [03:51<09:42, 81.40merge/s]
+  7%|▋         | 3507/49743 [03:58<06:50, 112.75merge/s]
+ 10%|▉         | 4920/49743 [04:03<04:43, 158.28merge/s]
+ 11%|█▏        | 5716/49743 [04:08<04:42, 156.10merge/s]
+ 17%|█▋        | 8378/49743 [04:13<02:38, 261.62merge/s]
+ 20%|█▉        | 9725/49743 [04:19<02:39, 251.68merge/s]
+ 27%|██▋       | 13494/49743 [04:24<01:32, 392.50merge/s]
+ 31%|███       | 15527/49743 [04:31<01:34, 361.38merge/s]
+ 42%|████▏     | 21030/49743 [04:36<00:51, 561.96merge/s]
+ 48%|████▊     | 23996/49743 [04:43<00:51, 501.47merge/s]
+ 69%|██████▉   | 34226/49743 [04:48<00:17, 902.42merge/s]
+ 82%|████████▏ | 40648/49743 [04:55<00:09, 916.05merge/s]
+100%|██████████| 49743/49743 [04:58<00:00, 166.54merge/s]
+{
+ "train_txt": "data\\clean\\train.txt",
+ "train_bytes": 1260130113,
+ "words": 171947349,
+ "distinct_words": 1486531,
+ "vocab_size": 50000,
+ "merges": 49743,
+ "count_seconds": 57.9,
+ "merge_seconds": 320.5,
+ "total_seconds": 378.4,
+ "workers": 15,
+ "machine": {
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cores": 16,
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.4"
+ }
+}
+    381 s
+=== encode val
+  block 0: 1,888,035 tokens, 13 MB, 7 s
+{
+ "text": "data\\clean\\val.txt",
+ "bin": "data\\clean\\val.bin",
+ "tokens": 1888036,
+ "documents": 6968,
+ "text_bytes": 13088035,
+ "words": 1578396,
+ "bytes_per_token": 6.932,
+ "tokens_per_word": 1.196,
+ "seconds": 7.3
+}
+    8 s
+=== encode train
+  block 0: 1,892,758 tokens, 14 MB, 5 s
+  block 10: 22,024,580 tokens, 156 MB, 12 s
+  block 20: 42,297,218 tokens, 295 MB, 24 s
+  block 30: 62,114,729 tokens, 435 MB, 41 s
+  block 40: 82,606,780 tokens, 571 MB, 47 s
+  block 50: 103,214,370 tokens, 708 MB, 51 s
+  block 60: 123,916,704 tokens, 849 MB, 58 s
+  block 70: 144,140,052 tokens, 990 MB, 64 s
+  block 80: 163,488,475 tokens, 1,131 MB, 69 s
+  block 90: 181,175,534 tokens, 1,260 MB, 72 s
+{
+ "text": "data\\clean\\train.txt",
+ "bin": "data\\clean\\train.bin",
+ "tokens": 181175535,
+ "documents": 691019,
+ "text_bytes": 1260130113,
+ "words": 151773760,
+ "bytes_per_token": 6.955,
+ "tokens_per_word": 1.194,
+ "seconds": 72.6
+}
+    73 s
+=== analysis (Part C)
+first whole word: {'merge': 30, 'token': ' کی', 'corpus_count': 40283} | first multi-letter word: {'merge': 30, 'token': ' کی', 'corpus_count': 40283}
+counts: {'valid_utf8_tokens': 49661, 'invalid_utf8_tokens': 82, 'two_byte_letters_in_first_50': 23, 'invalid_in_first_50': 4}
+test set: {"words": 1501710, "chars": 7074202, "bytes": 12443670, "urdu_bpe": {"tokens": 1788949, "tokens_per_word": 1.191, "bytes_per_token": 6.956}, "gpt2": {"tokens": 8889033, "tokens_per_word": 5.919, "bytes_per_token": 1.4}, "o200k_base": {"tokens": 2442744, "tokens_per_word": 1.627, "bytes_per_token": 5.094}, "documents": 6873}
+news            {'urdu_bpe': 1.045, 'gpt2': 6.091, 'o200k_base': 1.432}
+poetry          {'urdu_bpe': 1.108, 'gpt2': 5.649, 'o200k_base': 1.676}
+urdu_english    {'urdu_bpe': 1.667, 'gpt2': 3.606, 'o200k_base': 1.152}
+roman_urdu      {'urdu_bpe': 2.9, 'gpt2': 2.4, 'o200k_base': 2.15}
+numbers_dates   {'urdu_bpe': 1.645, 'gpt2': 5.194, 'o200k_base': 2.097}
+diacritics      {'urdu_bpe': 1.762, 'gpt2': 6.524, 'o200k_base': 2.286}
+names           {'urdu_bpe': 1.25, 'gpt2': 7.25, 'o200k_base': 2.042}
+HARD roman_urdu                       {'urdu_bpe': 2.9, 'gpt2': 2.4, 'o200k_base': 2.15}
+HARD unnormalised_arabic_codepoints   {'urdu_bpe': 2.462, 'gpt2': 5.308, 'o200k_base': 1.769}
+HARD quranic_arabic_with_harakat      {'urdu_bpe': 2.875, 'gpt2': 9.188, 'o200k_base': 5.562}
+HARD pashto                           {'urdu_bpe': 2.688, 'gpt2': 6.0, 'o200k_base': 1.875}
+HARD english_technical                {'urdu_bpe': 3.429, 'gpt2': 2.0, 'o200k_base': 1.5}
+HARD long_numbers                     {'urdu_bpe': 2.917, 'gpt2': 6.833, 'o200k_base': 3.333}
+    12 s
+=== data card
+# Data card: Urdu corpus for the CS 417 BPE tokenizer
+
+**1,275.2 MB** of cleaned, normalised Urdu text (UTF-8) in **704,860 documents**, **154,155,879 words** and **2,349,942 unique words** (whitespace-separated). Split by document 98 / 1 / 1 with `random.Random(1234)`; each document ends with `<|endoftext|>`. Built by `collect/`, `clean/clean_sources.py` and `clean/build_splits.py`.
+
+## Sources
+
+| Source | Genre | URL | Licence | Collected | Raw size | Cleaned MB | Share |
+|---|---|---|---|---|---|---:|---:|
+| VOA Urdu (**own scraping**) | News | https://www.urduvoa.com (article pages from its sitemaps) | Public domain (US-government work) | 2026-10-11 | 61.4 MB article text (10,893 pages fetched) | 60.3 | 4.7% |
+| Urdu Wikisource dump 2026-10-01 | Literature, poetry | https://dumps.wikimedia.org/urwikisource/latest/ | CC BY-SA 4.0; works mostly public domain | 2026-10-11 | 10.5 MB compressed; 49.3 MB read | 44.2 | 3.5% |
+| Urdu Wikipedia dump 2026-10-01 | Encyclopedia | https://dumps.wikimedia.org/urwiki/latest/ | CC BY-SA 4.0 / GFDL | 2026-10-11 | 476.8 MB compressed; 2,135.2 MB read | 545.9 | 42.8% |
+| UFAL Urdu Monolingual Corpus (2014) | Mixed: news, religion, literature, forums | http://hdl.handle.net/11858/00-097C-0000-0023-65A9-5 | CC BY-NC-SA 3.0 | 2026-10-11 | 223.8 MB compressed; 299.9 MB read | 299.7 | 23.5% |
+| CC-100 Urdu (first 350 MB of clean text) | Web crawl | https://data.statmt.org/cc-100/ur.txt.xz | Common Crawl terms of use | 2026-10-11 | 926.8 MB compressed; 352.8 MB read | 325.1 | 25.5% |
+
+Own collection: `collect/scrape_voa.py` read the site's sitemaps, obeyed robots.txt (copy saved in `data/raw/voa/robots.txt`), identified itself in the User-Agent and used at most 6 connections, each waiting 1 s between requests. Every request is logged in `data/raw/voa/crawl_log.jsonl`; `logs/voa_crawl_summary.md` and `report/figures/` hold the evidence. No personal data, logins or paywalls.
+
+## Totals
+
+| Split | Text MB | File MB | Documents | Words |
+|---|---:|---:|---:|---:|
+| `train.txt` | 1,249.8 | 1,260.1 | 691,019 | 151,082,741 |
+| `val.txt` | 13.0 | 13.1 | 6,968 | 1,571,428 |
+| `test.txt` | 12.4 | 12.5 | 6,873 | 1,501,710 |
+| **total** | **1,275.2** | **1,285.8** | **704,860** | **154,155,879** |
+
+## Cleaning steps and what each removed (MB)
+
+| Step | voa | wikisource | wikipedia | ufal | cc100 | Total | Removed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Raw input read (wikitext / JSON text / plain text) | 61.4 | 49.3 | 2,135.2 | 299.9 | 352.8 | 2,898.6 |  |
+| 1. Extract: strip wiki markup, templates, tables, references | 61.4 | 45.0 | 620.9 | 299.9 | 352.8 | 1,380.0 | 1,518.6 |
+| 2. Normalise (`normalize.py`) | 61.3 | 44.7 | 616.3 | 300.1 | 352.3 | 1,374.7 | 5.2 |
+| 3. Filter lines mostly not Urdu script | 61.3 | 44.5 | 602.1 | 300.0 | 351.8 | 1,359.8 | 14.9 |
+| 3b. Drop docs < 100 chars or without Urdu-only letters | 61.0 | 44.5 | 582.4 | 300.0 | 350.0 | 1,337.8 | 22.0 |
+| 4a. Remove exact duplicate documents | 60.7 | 44.4 | 582.2 | 300.0 | 349.7 | 1,337.0 | 0.9 |
+| 4b. Remove lines repeated in >= 3 docs (keep first) | 60.3 | 44.2 | 554.6 | 299.7 | 325.2 | 1,284.0 | 52.9 |
+| 4c. Drop docs < 100 chars after 4b | 60.3 | 44.2 | 545.9 | 299.7 | 325.1 | 1,275.2 | 8.8 |
+
+Documents: 939,785 read, 769,038 after filters, 508 exact duplicates removed, 704,860 final. Step 2 can add bytes, because Arabic presentation forms expand into base letters. Step 5, the split, removes nothing.
+
+## Known gaps and biases
+
+- **Encyclopedic text dominates** (43%). Many Urdu Wikipedia pages are short bot-generated stubs (villages, asteroids, towns) with near-identical sentence templates; step 4b removes the repeated lines, but the template style remains.
+- **UFAL is shuffled sentences.** It has no document boundaries, so every 30 consecutive sentences form a pseudo-document with no coherence across sentences. Its share is capped at 300 MB for this reason.
+- **Web text (CC-100) is noisy**: forums, ads and SEO pages remain after filtering; only the first 350 MB of clean text is used.
+- **News comes from one outlet** (VOA, US-government funded, 2011–2025), so its topics and framing follow one editorial line.
+- **Missing registers:** almost no informal social-media Urdu, no Roman Urdu (filtered out by design: Latin-script lines are dropped), little spoken or dialectal language, and poetry only from Wikisource.
+- **Normalisation choices:** all digits are ASCII and Arabic heh is mapped to gol heh, so text typed with U+0647 for do-chashmi heh (پهر) becomes پہر.
+- **Licences:** UFAL is non-commercial (CC BY-NC-SA) and Wikipedia/Wikisource are share-alike. The corpus stays inside the course.
+
+    0 s
+=== report
+wrote D:\LLM_assignment1\report\..\report\report.html and D:\LLM_assignment1\report\..\report\report.pdf
+    4 s

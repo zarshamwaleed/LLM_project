@@ -1,0 +1,11 @@
+﻿{
+ "source": "voa",
+ "docs_in": 2022,
+ "docs_out": 2022,
+ "bytes_raw": 13330018,
+ "bytes_extracted": 13330018,
+ "bytes_normalized": 13308956,
+ "bytes_line_filtered": 13306775,
+ "bytes_doc_filtered": 13306775,
+ "seconds": 1
+}

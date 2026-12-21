@@ -1,0 +1,20 @@
+﻿reference merge 100: b' \xd8\xa7\xd9\x85' count 1098
+reference merge 200: b'\xd8\xb3\xda\xa9' count 362
+reference merge 300: b'\xd9\x85\xd9\x84' count 218
+reference merge 400: b' \xd9\x81\xd9\x88\xd8\xac' count 154
+reference merge 500: b'\xdb\x8c\xd9\x86\xdb\x8c' count 120
+reference merge 600: b' \xd8\xaa\xd9\x82' count 100
+reference merge 700: b' \xda\xa9\xd8\xa7\xd9\x86' count 83
+reference merge 800: b' \xd8\xae\xdb\x8c\xd8\xa7\xd9\x84' count 71
+reference merge 900: b' \xd9\x82\xd9\x88\xd9\x85\xdb\x8c' count 61
+reference merge 1000: b' \xd9\xbe\xda\xbe\xd8\xb1' count 52
+{
+ "sample_bytes": 1004295,
+ "merges_compared": 1000,
+ "identical": true,
+ "first_difference": null,
+ "fast_seconds": 0.71,
+ "reference_seconds": 141.57,
+ "speedup": 198.9,
+ "roundtrip_ok": true
+}

@@ -1,0 +1,25 @@
+# Shared settings. Every other config starts with `extends: base.yaml`
+# and overrides only what it needs. Relative paths are relative to the repo root.
+
+seed: 1234
+
+paths:
+  a1_root: LLM_assignment1                 # Assignment 1 (read-only input)
+  a1_clean: LLM_assignment1/data/clean     # train.txt / val.txt / test.txt
+  data: data                               # everything this project builds (git-ignored)
+  models: models                           # checkpoints and merged models (git-ignored)
+  results: results                         # small JSON / figures (tracked)
+  hf_home: .cache/huggingface              # model + dataset cache (git-ignored)
+
+models:
+  base: Qwen/Qwen2.5-0.5B
+  instruct: Qwen/Qwen2.5-0.5B-Instruct
+
+# Document separator used by the Assignment 1 corpus files.
+a1_doc_separator: "<|endoftext|>"
+
+# Language detection by script (src/common/langid.py).
+langid:
+  min_letters: 20          # shorter texts are labelled "unknown"
+  urdu_threshold: 0.70     # share of Arabic-script letters to call it Urdu
+  english_threshold: 0.70  # share of Latin letters to call it English

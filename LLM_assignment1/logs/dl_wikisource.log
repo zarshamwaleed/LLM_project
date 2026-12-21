@@ -1,0 +1,16 @@
+﻿.\.venv\Scripts\python.exe : 
+At line:1 char:335
++ ... ssignment1; .\.venv\Scripts\python.exe collect\download.py wikisource ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+wikisource:   0%|          | 0.00/10.5M [00:00<?, ?B/s]
+wikisource:  30%|██▉       | 3.15M/10.5M [00:08<00:20, 366kB/s]
+wikisource:  40%|███▉      | 4.19M/10.5M [00:20<00:17, 366kB/s]
+wikisource:  50%|████▉     | 5.24M/10.5M [00:25<00:28, 188kB/s]
+wikisource:  60%|█████▉    | 6.29M/10.5M [00:33<00:25, 168kB/s]
+wikisource:  80%|███████▉  | 8.39M/10.5M [00:48<00:13, 156kB/s]
+wikisource:  90%|████████▉ | 9.44M/10.5M [00:53<00:06, 166kB/s]
+wikisource: 100%|██████████| 10.5M/10.5M [00:57<00:00, 182kB/s]
+{"source": "wikisource", "url": "https://dumps.wikimedia.org/urwikisource/latest/urwikisource-latest-pages-articles.xml.bz2", "file": "data\\raw\\wikisource\\urwikisource-latest-pages-articles.xml.bz2", "bytes": 10541648, "sha256": "6b3d0d479250c04c802a5e98b4d2f34998ddd73ddc3e4f64372060852efade02", "downloaded_utc": "2026-10-11T14:16:23+00:00"}

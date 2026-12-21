@@ -1,0 +1,31 @@
+{
+ "python": "3.13.4",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "cpu_count": 16,
+ "libraries": {
+  "torch": "2.16.0+cpu",
+  "transformers": "5.27.1",
+  "tokenizers": "0.23.3",
+  "peft": "0.22.0",
+  "trl": "1.20.0",
+  "datasets": "5.2.0",
+  "accelerate": "1.16.0",
+  "huggingface_hub": "2.8.0",
+  "safetensors": "0.8.0",
+  "numpy": "2.5.5",
+  "regex": "2026.12.19",
+  "yaml": "6.0.5",
+  "sacrebleu": "2.6.0",
+  "ftfy": "6.3.1"
+ },
+ "gpu": {
+  "available": false,
+  "torch_cuda_build": null
+ },
+ "hf_home": "D:\\LLM_project\\.cache\\huggingface",
+ "disk_free_gb": {
+  "repo": 3.2,
+  "hf_home": 3.2
+ },
+ "a1_corpus_present": true
+}

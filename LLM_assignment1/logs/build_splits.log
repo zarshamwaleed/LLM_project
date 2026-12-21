@@ -1,0 +1,21 @@
+﻿pass 1: voa done, 1,984 unique docs, 47,733 line entries
+pass 1: wikisource done, 13,840 unique docs, 322,396 line entries
+pass 1: wikipedia done, 567,559 unique docs, 2,850,013 line entries
+pass 1: ufal done, 644,385 unique docs, 5,151,759 line entries
+pass 1: cc100 done, 761,352 unique docs, 6,527,743 line entries
+51,273 lines appear in >= 3 documents
+pass 2: voa: {"docs_in": 2022, "bytes_in": 13306775, "dup_docs": 38, "dup_bytes": 280243, "boilerplate_line_bytes": 85642, "short_docs": 0, "short_bytes": 0, "docs_out": 1984, "bytes_out": 12940890, "words_out": 1554872}
+pass 2: wikisource: {"docs_in": 11868, "bytes_in": 44500645, "dup_docs": 12, "dup_bytes": 143633, "boilerplate_line_bytes": 123230, "short_docs": 10, "short_bytes": 966, "docs_out": 11846, "bytes_out": 44232818, "words_out": 5695148}
+pass 2: wikipedia: {"docs_in": 553912, "bytes_in": 582352476, "dup_docs": 193, "dup_bytes": 108226, "boilerplate_line_bytes": 27625773, "short_docs": 62582, "short_bytes": 8742134, "docs_out": 491137, "bytes_out": 545876407, "words_out": 64673304}
+pass 2: ufal: {"docs_in": 76826, "bytes_in": 300002626, "dup_docs": 0, "dup_bytes": 0, "boilerplate_line_bytes": 325534, "short_docs": 0, "short_bytes": 0, "docs_out": 76826, "bytes_out": 299677092, "words_out": 37677390}
+pass 2: cc100: {"docs_in": 117232, "bytes_in": 350000269, "dup_docs": 265, "dup_bytes": 330426, "boilerplate_line_bytes": 24485926, "short_docs": 1078, "short_bytes": 88225, "docs_out": 115889, "bytes_out": 325095990, "words_out": 38852298}
+{
+ "docs": 697682,
+ "bytes": 1227823197,
+ "words": 148453012,
+ "unique_words": 2329599
+} {
+ "train": 1214931888,
+ "val": 11890042,
+ "test": 11466497
+}

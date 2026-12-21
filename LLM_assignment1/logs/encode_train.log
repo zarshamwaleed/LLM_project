@@ -1,0 +1,20 @@
+﻿  block 0: 1,923,780 tokens, 14 MB, 6 s
+  block 10: 22,536,739 tokens, 154 MB, 11 s
+  block 20: 42,565,568 tokens, 295 MB, 19 s
+  block 30: 62,584,595 tokens, 434 MB, 25 s
+  block 40: 83,136,472 tokens, 568 MB, 30 s
+  block 50: 103,809,567 tokens, 707 MB, 37 s
+  block 60: 124,509,835 tokens, 848 MB, 41 s
+  block 70: 144,295,708 tokens, 990 MB, 47 s
+  block 80: 163,665,715 tokens, 1,131 MB, 51 s
+{
+ "text": "data\\clean\\train.txt",
+ "bin": "data\\clean\\train.bin",
+ "tokens": 175184499,
+ "documents": 683977,
+ "text_bytes": 1214931888,
+ "words": 146336720,
+ "bytes_per_token": 6.935,
+ "tokens_per_word": 1.197,
+ "seconds": 52.8
+}

@@ -1,0 +1,19 @@
+# Training-throughput benchmark (src/tools/throughput.py).
+# Run on the GPU we will train on (Kaggle T4); the result fixes the CPT token budgets.
+# Local CPU check:  python -m src.tools.throughput throughput.seq_len=64 throughput.micro_batch=1 throughput.steps=2 throughput.warmup_steps=1
+extends: base.yaml
+
+throughput:
+  mode: lora                 # lora | full
+  seq_len: 1024
+  micro_batch: 8             # halved automatically on CUDA out-of-memory
+  steps: 20                  # timed steps
+  warmup_steps: 3            # untimed
+  gradient_checkpointing: true
+  lr: 2.0e-4
+
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]

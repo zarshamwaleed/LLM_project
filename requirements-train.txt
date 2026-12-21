@@ -1,0 +1,13 @@
+# Kaggle / Colab GPU runtimes: PyTorch, numpy and TensorBoard are preinstalled
+# there and left alone; only the libraries whose versions matter are pinned.
+transformers==5.27.1
+tokenizers==0.23.3
+peft==0.22.0
+trl==1.20.0
+datasets==5.2.0
+accelerate==1.16.0
+huggingface_hub==2.8.0
+pyyaml
+regex
+ftfy==6.3.1
+sacrebleu==2.6.0

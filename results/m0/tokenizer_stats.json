@@ -1,0 +1,32 @@
+{
+ "file": "D:\\LLM_project\\LLM_assignment1\\data\\clean\\val.txt",
+ "tokenizer": "Qwen/Qwen2.5-0.5B",
+ "qwen": {
+  "documents": 6968,
+  "bytes": 12983515,
+  "chars": 7384678,
+  "words": 1571428,
+  "tokens": 4878900,
+  "bytes_per_token": 2.661,
+  "chars_per_token": 1.514,
+  "tokens_per_word": 3.105
+ },
+ "special_tokens": {
+  "eos_token": "<|endoftext|>",
+  "pad_token": "<|endoftext|>",
+  "ids": {
+   "<|endoftext|>": 151643,
+   "<|im_start|>": 151644,
+   "<|im_end|>": 151645
+  },
+  "vocab_size": 151665,
+  "has_chat_template": true
+ },
+ "a1_bpe": {
+  "tokens": 1888036,
+  "bytes_per_token": 6.932,
+  "tokens_per_word": 1.196
+ },
+ "qwen_tokens_per_a1_token": 2.605,
+ "a1_train_estimated_qwen_tokens": 473555096
+}

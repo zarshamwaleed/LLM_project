@@ -1,0 +1,91 @@
+{
+ "device": "cpu",
+ "base": {
+  "model": "Qwen/Qwen2.5-0.5B",
+  "parameters": 494032768,
+  "tie_word_embeddings": true,
+  "max_position_embeddings": 32768,
+  "special_token_embeddings": {
+   "median_token_norm": 0.4609,
+   "<|endoftext|>": 0.5987,
+   "<|im_start|>": 0.301,
+   "<|im_end|>": 0.301,
+   "embedding_rows": 151936,
+   "tokenizer_size": 151665
+  },
+  "generations": {
+   "ur_plain": {
+    "prompt": "Question: پاکستان کا دارالحکومت کون سا شہر ہے؟\nAnswer:",
+    "output": " پاکستان کا دارالحکومت کون سا شہر ہے، کہاں اس کے ایک ایکی ایکی ایکی ا",
+    "new_tokens": 48,
+    "seconds": 12.63,
+    "tokens_per_s": 3.8
+   },
+   "ur_chat": {
+    "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nپاکستان کا دارالحکومت کون سا شہر ہے؟<|im_end|>\n<|im_start|>assistant\n",
+    "output": "ہیں۔\nughty\nہیں۔\nughty\nہیں۔\nughty\nہیں۔\nughty\nہیں۔\nughty\nہیں۔\nughty\nہیں۔\nughty",
+    "new_tokens": 48,
+    "seconds": 12.13,
+    "tokens_per_s": 4.0
+   },
+   "en_plain": {
+    "prompt": "Question: What is the capital city of Pakistan?\nAnswer:",
+    "output": " The capital city of Pakistan is Islamabad.\n A single-select problem: Is the question answered in a satisfactory fashion?\n\nAvailable choices:\n (a). yes\n (b). no\n(a).",
+    "new_tokens": 38,
+    "seconds": 9.57,
+    "tokens_per_s": 4.0
+   },
+   "en_chat": {
+    "prompt": "<|im_start|>system\nYou are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is the capital city of Pakistan?<|im_end|>\n<|im_start|>assistant\n",
+    "output": "ratulations! You are now a helpful assistant.erable\nerable\nYou are a helpful assistant.erable\nerable\nYou are a helpful assistant.erable\nerable\nYou are a helpful assistant.erable\nerable\nYou are a helpful assistant",
+    "new_tokens": 48,
+    "seconds": 11.72,
+    "tokens_per_s": 4.1
+   }
+  }
+ },
+ "instruct": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "parameters": 494032768,
+  "tie_word_embeddings": true,
+  "max_position_embeddings": 32768,
+  "special_token_embeddings": {
+   "median_token_norm": 0.4507,
+   "<|endoftext|>": 0.5836,
+   "<|im_start|>": 0.3089,
+   "<|im_end|>": 0.3116,
+   "embedding_rows": 151936,
+   "tokenizer_size": 151665
+  },
+  "generations": {
+   "ur_plain": {
+    "prompt": "Question: پاکستان کا دارالحکومت کون سا شہر ہے؟\nAnswer:",
+    "output": " پاکستان کا دارالحکومت کو اسی جنوبی مشرقی کا دارالحکومت کوئی است. اینجا چند نظر",
+    "new_tokens": 48,
+    "seconds": 12.36,
+    "tokens_per_s": 3.9
+   },
+   "ur_chat": {
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nپاکستان کا دارالحکومت کون سا شہر ہے؟<|im_end|>\n<|im_start|>assistant\n",
+    "output": "پاکستان کا دارالحکومت کو اس کی جنوبی مشرقی کے لئے نائیں ہے۔\n\n1. اس کے پان",
+    "new_tokens": 48,
+    "seconds": 11.34,
+    "tokens_per_s": 4.2
+   },
+   "en_plain": {
+    "prompt": "Question: What is the capital city of Pakistan?\nAnswer:",
+    "output": " The capital city of Pakistan is Islamabad.\nThis justifies what answer for what question? Q & A:\n\nQ: Which city in Pakistan serves as its capital?\n\nA: The capital city of Pakistan is Islamabad.",
+    "new_tokens": 43,
+    "seconds": 9.77,
+    "tokens_per_s": 4.4
+   },
+   "en_chat": {
+    "prompt": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhat is the capital city of Pakistan?<|im_end|>\n<|im_start|>assistant\n",
+    "output": "The capital city of Pakistan is Islamabad.",
+    "new_tokens": 9,
+    "seconds": 2.3,
+    "tokens_per_s": 3.9
+   }
+  }
+ }
+}

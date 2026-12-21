@@ -1,0 +1,10 @@
+{
+ "sample_bytes": 1003981,
+ "merges_compared": 1000,
+ "identical": true,
+ "first_difference": null,
+ "fast_seconds": 0.68,
+ "reference_seconds": 200.42,
+ "speedup": 296.7,
+ "roundtrip_ok": true
+}

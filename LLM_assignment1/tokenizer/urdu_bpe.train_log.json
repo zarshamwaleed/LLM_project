@@ -1,0 +1,18 @@
+{
+ "train_txt": "data\\clean\\train.txt",
+ "train_bytes": 1260130113,
+ "words": 171947349,
+ "distinct_words": 1486531,
+ "vocab_size": 50000,
+ "merges": 49743,
+ "count_seconds": 57.9,
+ "merge_seconds": 320.5,
+ "total_seconds": 378.4,
+ "workers": 15,
+ "machine": {
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cores": 16,
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.4"
+ }
+}

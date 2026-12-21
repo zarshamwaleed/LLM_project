@@ -1,0 +1,18 @@
+# Local environment (Python 3.13). Install PyTorch first, separately:
+#   CPU:  pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+#   CUDA: see https://pytorch.org/get-started/locally/
+transformers==5.27.1
+tokenizers==0.23.3
+peft==0.22.0
+trl==1.20.0
+datasets==5.2.0
+accelerate==1.16.0
+huggingface_hub==2.8.0
+safetensors==0.8.0
+numpy==2.5.5
+pyyaml==6.0.5
+regex==2026.12.19
+tqdm==4.70.2
+ftfy==6.3.1
+sacrebleu==2.6.0
+pytest==9.2.0

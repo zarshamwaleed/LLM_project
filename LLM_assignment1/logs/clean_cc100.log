@@ -1,0 +1,14 @@
+﻿cc100: 50,000 docs in, 122 MB kept, 9 s
+cc100: 100,000 docs in, 250 MB kept, 18 s
+{
+ "source": "cc100",
+ "docs_in": 137159,
+ "docs_out": 117232,
+ "bytes_raw": 352787027,
+ "bytes_extracted": 352787027,
+ "bytes_normalized": 352333417,
+ "bytes_line_filtered": 351836712,
+ "bytes_doc_filtered": 350000269,
+ "stopped_at_max_mb": 350.0,
+ "seconds": 24
+}

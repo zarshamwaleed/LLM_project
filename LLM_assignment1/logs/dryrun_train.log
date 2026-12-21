@@ -1,0 +1,49 @@
+﻿  counted block 0, 74,033 distinct words so far
+  counted block 10, 407,542 distinct words so far
+  counted block 20, 614,444 distinct words so far
+  counted block 30, 771,023 distinct words so far
+  counted block 40, 970,788 distinct words so far
+80,789,696 words, 1,040,295 distinct, counted in 11 s
+.\.venv\Scripts\python.exe : 
+At line:1 char:366
++ ... NG='utf-8'; .\.venv\Scripts\python.exe -u src\train_tokenizer.py data ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  0%|          | 0/49743 [00:00<?, ?merge/s]
+  0%|          | 2/49743 [00:08<56:13:03,  4.07s/merge]
+  0%|          | 5/49743 [00:13<36:08:12,  2.62s/merge]
+  0%|          | 8/49743 [00:19<30:12:41,  2.19s/merge]
+  0%|          | 12/49743 [00:24<24:16:12,  1.76s/merge]
+  0%|          | 17/49743 [00:29<19:53:56,  1.44s/merge]
+  0%|          | 32/49743 [00:34<9:46:32,  1.41merge/s] 
+  0%|          | 56/49743 [00:39<5:38:37,  2.45merge/s]
+  0%|          | 83/49743 [00:44<4:07:27,  3.34merge/s]
+  0%|          | 174/49743 [00:49<1:45:15,  7.85merge/s]
+  1%|          | 439/49743 [00:54<38:16, 21.47merge/s]  
+  2%|▏         | 827/49743 [01:00<21:16, 38.33merge/s]
+  3%|▎         | 1693/49743 [01:05<10:09, 78.82merge/s]
+  7%|▋         | 3332/49743 [01:10<05:02, 153.55merge/s]
+ 13%|█▎        | 6468/49743 [01:15<02:34, 279.49merge/s]
+ 27%|██▋       | 13592/49743 [01:20<00:59, 609.78merge/s]
+ 55%|█████▍    | 27300/49743 [01:25<00:18, 1231.79merge/s]
+100%|██████████| 49743/49743 [01:30<00:00, 550.85merge/s] 
+{
+ "train_txt": "data\\clean\\stage1\\wikipedia.txt",
+ "train_bytes": 590661156,
+ "words": 80789696,
+ "distinct_words": 1040295,
+ "vocab_size": 50000,
+ "merges": 49743,
+ "count_seconds": 10.6,
+ "merge_seconds": 96.0,
+ "total_seconds": 106.6,
+ "workers": 15,
+ "machine": {
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cores": 16,
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.4"
+ }
+}

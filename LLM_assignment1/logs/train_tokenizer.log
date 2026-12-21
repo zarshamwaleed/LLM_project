@@ -1,0 +1,62 @@
+﻿  counted block 0, 42,238 distinct words so far
+  counted block 10, 371,984 distinct words so far
+  counted block 20, 615,112 distinct words so far
+  counted block 30, 768,178 distinct words so far
+  counted block 40, 1,000,264 distinct words so far
+  counted block 50, 1,161,321 distinct words so far
+  counted block 60, 1,256,862 distinct words so far
+  counted block 70, 1,349,203 distinct words so far
+  counted block 80, 1,422,766 distinct words so far
+166,069,506 words, 1,477,045 distinct, counted in 37 s
+.\.venv\Scripts\python.exe : 
+At line:1 char:366
++ ... NG='utf-8'; .\.venv\Scripts\python.exe -u src\train_tokenizer.py data ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  0%|          | 0/49743 [00:00<?, ?merge/s]
+  0%|          | 1/49743 [00:12<174:05:36, 12.60s/merge]
+  0%|          | 2/49743 [00:22<155:31:56, 11.26s/merge]
+  0%|          | 4/49743 [00:29<84:31:00,  6.12s/merge] 
+  0%|          | 6/49743 [00:35<66:18:46,  4.80s/merge]
+  0%|          | 8/49743 [00:42<57:23:08,  4.15s/merge]
+  0%|          | 12/49743 [00:49<39:54:04,  2.89s/merge]
+  0%|          | 15/49743 [00:54<34:30:46,  2.50s/merge]
+  0%|          | 23/49743 [01:00<20:36:46,  1.49s/merge]
+  0%|          | 34/49743 [01:06<13:04:35,  1.06merge/s]
+  0%|          | 46/49743 [01:11<9:57:00,  1.39merge/s] 
+  0%|          | 66/49743 [01:16<6:45:06,  2.04merge/s]
+  0%|          | 99/49743 [01:22<4:13:47,  3.26merge/s]
+  0%|          | 128/49743 [01:27<3:28:49,  3.96merge/s]
+  0%|          | 220/49743 [01:32<1:42:42,  8.04merge/s]
+  1%|          | 408/49743 [01:37<49:42, 16.54merge/s]  
+  1%|▏         | 692/49743 [01:43<30:15, 27.01merge/s]
+  3%|▎         | 1334/49743 [01:48<14:26, 55.84merge/s]
+  4%|▍         | 2188/49743 [01:53<08:53, 89.06merge/s]
+  7%|▋         | 3337/49743 [01:58<05:56, 130.14merge/s]
+ 10%|█         | 5062/49743 [02:03<03:51, 193.39merge/s]
+ 15%|█▌        | 7702/49743 [02:08<02:23, 292.45merge/s]
+ 24%|██▍       | 12043/49743 [02:13<01:21, 463.58merge/s]
+ 36%|███▌      | 17939/49743 [02:18<00:46, 676.73merge/s]
+ 53%|█████▎    | 26302/49743 [02:23<00:24, 974.06merge/s]
+ 83%|████████▎ | 41372/49743 [02:28<00:05, 1514.06merge/s]
+100%|██████████| 49743/49743 [02:30<00:00, 331.24merge/s] 
+{
+ "train_txt": "data\\clean\\train.txt",
+ "train_bytes": 1214931888,
+ "words": 166069506,
+ "distinct_words": 1477045,
+ "vocab_size": 50000,
+ "merges": 49743,
+ "count_seconds": 37.5,
+ "merge_seconds": 165.2,
+ "total_seconds": 202.7,
+ "workers": 15,
+ "machine": {
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "cores": 16,
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.4"
+ }
+}

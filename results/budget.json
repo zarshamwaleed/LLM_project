@@ -1,0 +1,32 @@
+{
+ "status": "assumed",
+ "throughput_tokens_per_s": 3000,
+ "throughput_source": "assumed (no GPU benchmark yet)",
+ "efficiency": 0.85,
+ "tokens_per_step": 65536,
+ "ablation_arm": {
+  "hours": 1.25,
+  "tokens": 11000000,
+  "steps": 167,
+  "urdu_shares": [
+   0.5,
+   0.75,
+   0.9,
+   1.0
+  ]
+ },
+ "main": {
+  "hours": 6.0,
+  "tokens": 55000000,
+  "steps": 839,
+  "urdu_share": 0.75
+ },
+ "pools": {
+  "urdu_tokens_needed": 41250000,
+  "english_tokens_needed": 13750000,
+  "urdu_tokens_available_in_a1_train": 473555096,
+  "urdu_fraction_of_a1_train_used": 0.087
+ },
+ "qwen_urdu_bytes_per_token": 2.661,
+ "total_gpu_hours": 11.0
+}
