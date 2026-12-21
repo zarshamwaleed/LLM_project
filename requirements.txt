@@ -16,4 +16,5 @@ tqdm==4.70.2
 ftfy==6.3.1
 sacrebleu==2.6.0
 pytest==9.2.0
+matplotlib==3.11.2
 anthropic==2.23.0

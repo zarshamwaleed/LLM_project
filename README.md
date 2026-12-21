@@ -14,7 +14,7 @@ The full plan, module list and experiment matrix are in [PLAN.md](PLAN.md).
 | M3 | Evaluation harness + bilingual prompt set, baselines | harness done; baselines: generation local, PPL + judge pending |
 | M4 | Continual pre-training (ablation arms + main run) | code + Kaggle notebook done, smoke-tested; runs pending (Kaggle) |
 | M5 | Supervised fine-tuning (CPT→SFT and direct SFT) | code + Kaggle notebook done, smoke-tested; runs pending (Kaggle) |
-| M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | |
+| M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | analysis code done (tested on synthetic data); waits for Kaggle results |
 | M7 | Hugging Face Hub release + Gradio demo | |
 | M8 | Technical report | |
 
@@ -168,3 +168,14 @@ python -m src.train.sft sft.run=S2                                 # from the ba
 Each run writes `models/<run>/adapter`, `models/<run>/merged` (bf16) and `results/{cpt,sft}/<run>.json`
 (settings, validation loss before/after per language, full log history for the loss curves).
 Runs resume from their last checkpoint automatically.
+
+## M6: analysis
+
+```powershell
+.\.venv\Scripts\python.exe -m src.analysis.report     # after unzipping the Kaggle results into results/
+```
+
+Writes the report figures (`report/figures/`: CPT loss curves per run, the RQ1 Urdu-vs-English perplexity trade-off,
+judge scores with 95% bootstrap CIs, SFT loss curves), every results table (`results/final/summary.md`), and
+`results/final/failure_candidates.md`: S1 answers flagged for wrong language, truncation, repetition or a low judge
+score, to annotate for the failure-case analysis. Missing runs are skipped, so it can be rerun at any stage.
