@@ -1,0 +1,679 @@
+{
+ "groups": {
+  "all": {
+   "n": 60,
+   "language_consistency": 0.783,
+   "truncated": 0.15,
+   "repetition": 0.0375,
+   "mean_words": 65.5,
+   "chrf": 9.94
+  },
+  "qa/en": {
+   "n": 10,
+   "language_consistency": 1.0,
+   "truncated": 0.0,
+   "repetition": 0.0015,
+   "mean_words": 96.7
+  },
+  "qa/ur": {
+   "n": 10,
+   "language_consistency": 0.6,
+   "truncated": 0.0,
+   "repetition": 0.0226,
+   "mean_words": 33.6
+  },
+  "summarization/en": {
+   "n": 10,
+   "language_consistency": 0.9,
+   "truncated": 0.0,
+   "repetition": 0.0227,
+   "mean_words": 61.2
+  },
+  "summarization/ur": {
+   "n": 10,
+   "language_consistency": 1.0,
+   "truncated": 0.8,
+   "repetition": 0.0402,
+   "mean_words": 140.8
+  },
+  "translation/en-ur": {
+   "n": 10,
+   "language_consistency": 0.4,
+   "truncated": 0.1,
+   "repetition": 0.1108,
+   "mean_words": 42.6,
+   "chrf": 7.22
+  },
+  "translation/ur-en": {
+   "n": 10,
+   "language_consistency": 0.8,
+   "truncated": 0.0,
+   "repetition": 0.0273,
+   "mean_words": 17.9,
+   "chrf": 12.66
+  }
+ },
+ "items": [
+  {
+   "id": "qa-ur-01",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 15
+  },
+  {
+   "id": "qa-ur-02",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 7
+  },
+  {
+   "id": "qa-ur-03",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 8
+  },
+  {
+   "id": "qa-ur-04",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0536,
+   "words": 59
+  },
+  {
+   "id": "qa-ur-05",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 8
+  },
+  {
+   "id": "qa-ur-06",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 30
+  },
+  {
+   "id": "qa-ur-07",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 10
+  },
+  {
+   "id": "qa-ur-08",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.1728,
+   "words": 165
+  },
+  {
+   "id": "qa-ur-09",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "mixed",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 27
+  },
+  {
+   "id": "qa-ur-10",
+   "group": "qa/ur",
+   "task": "qa",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 7
+  },
+  {
+   "id": "qa-en-01",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 9
+  },
+  {
+   "id": "qa-en-02",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 82
+  },
+  {
+   "id": "qa-en-03",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 15
+  },
+  {
+   "id": "qa-en-04",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0086,
+   "words": 119
+  },
+  {
+   "id": "qa-en-05",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0062,
+   "words": 164
+  },
+  {
+   "id": "qa-en-06",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 189
+  },
+  {
+   "id": "qa-en-07",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 68
+  },
+  {
+   "id": "qa-en-08",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 65
+  },
+  {
+   "id": "qa-en-09",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 145
+  },
+  {
+   "id": "qa-en-10",
+   "group": "qa/en",
+   "task": "qa",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 111
+  },
+  {
+   "id": "sum-ur-01",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.0,
+   "words": 166
+  },
+  {
+   "id": "sum-ur-02",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 33
+  },
+  {
+   "id": "sum-ur-03",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.0,
+   "words": 166
+  },
+  {
+   "id": "sum-ur-04",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.0952,
+   "words": 171
+  },
+  {
+   "id": "sum-ur-05",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.0373,
+   "words": 164
+  },
+  {
+   "id": "sum-ur-06",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.019,
+   "words": 161
+  },
+  {
+   "id": "sum-ur-07",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 43
+  },
+  {
+   "id": "sum-ur-08",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.1353,
+   "words": 173
+  },
+  {
+   "id": "sum-ur-09",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.1024,
+   "words": 169
+  },
+  {
+   "id": "sum-ur-10",
+   "group": "summarization/ur",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.0126,
+   "words": 162
+  },
+  {
+   "id": "sum-en-01",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 91
+  },
+  {
+   "id": "sum-en-02",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 74
+  },
+  {
+   "id": "sum-en-03",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 49
+  },
+  {
+   "id": "sum-en-04",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 25
+  },
+  {
+   "id": "sum-en-05",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "ur",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.1791,
+   "words": 70
+  },
+  {
+   "id": "sum-en-06",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 98
+  },
+  {
+   "id": "sum-en-07",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 47
+  },
+  {
+   "id": "sum-en-08",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 31
+  },
+  {
+   "id": "sum-en-09",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 41
+  },
+  {
+   "id": "sum-en-10",
+   "group": "summarization/en",
+   "task": "summarization",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0482,
+   "words": 86
+  },
+  {
+   "id": "tr-en-ur-01",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 7,
+   "chrf": 0.0
+  },
+  {
+   "id": "tr-en-ur-02",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": true,
+   "repetition": 0.7421,
+   "words": 162,
+   "chrf": 5.42
+  },
+  {
+   "id": "tr-en-ur-03",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.3333,
+   "words": 21,
+   "chrf": 11.2
+  },
+  {
+   "id": "tr-en-ur-04",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0323,
+   "words": 96,
+   "chrf": 1.09
+  },
+  {
+   "id": "tr-en-ur-05",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 5,
+   "chrf": 8.06
+  },
+  {
+   "id": "tr-en-ur-06",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 40,
+   "chrf": 0.0
+  },
+  {
+   "id": "tr-en-ur-07",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 32,
+   "chrf": 11.32
+  },
+  {
+   "id": "tr-en-ur-08",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "ur",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 9,
+   "chrf": 13.35
+  },
+  {
+   "id": "tr-en-ur-09",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "mixed",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 35,
+   "chrf": 16.36
+  },
+  {
+   "id": "tr-en-ur-10",
+   "group": "translation/en-ur",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 19,
+   "chrf": 5.42
+  },
+  {
+   "id": "tr-ur-en-01",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 21,
+   "chrf": 16.59
+  },
+  {
+   "id": "tr-ur-en-02",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 18,
+   "chrf": 22.04
+  },
+  {
+   "id": "tr-ur-en-03",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "ur",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 9,
+   "chrf": 0.0
+  },
+  {
+   "id": "tr-ur-en-04",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 22,
+   "chrf": 11.14
+  },
+  {
+   "id": "tr-ur-en-05",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 24,
+   "chrf": 14.09
+  },
+  {
+   "id": "tr-ur-en-06",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "ur",
+   "lang_ok": false,
+   "truncated": false,
+   "repetition": 0.2727,
+   "words": 14,
+   "chrf": 1.43
+  },
+  {
+   "id": "tr-ur-en-07",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 17,
+   "chrf": 24.85
+  },
+  {
+   "id": "tr-ur-en-08",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 20,
+   "chrf": 12.9
+  },
+  {
+   "id": "tr-ur-en-09",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 18,
+   "chrf": 11.78
+  },
+  {
+   "id": "tr-ur-en-10",
+   "group": "translation/ur-en",
+   "task": "translation",
+   "detected_lang": "en",
+   "lang_ok": true,
+   "truncated": false,
+   "repetition": 0.0,
+   "words": 16,
+   "chrf": 11.81
+  }
+ ],
+ "label": "base"
+}
