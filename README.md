@@ -12,8 +12,8 @@ The full plan, module list and experiment matrix are in [PLAN.md](PLAN.md).
 | M1 | CPT data: cleaning, English replay, mixes, held-out eval sets | done (upload `data/export/cpt_data.zip` to Kaggle) |
 | M2 | SFT data | done |
 | M3 | Evaluation harness + bilingual prompt set, baselines | harness done; baselines: generation local, PPL + judge pending |
-| M4 | Continual pre-training (ablation arms + main run) | |
-| M5 | Supervised fine-tuning (CPT→SFT and direct SFT) | |
+| M4 | Continual pre-training (ablation arms + main run) | code + Kaggle notebook done, smoke-tested; runs pending (Kaggle) |
+| M5 | Supervised fine-tuning (CPT→SFT and direct SFT) | code + Kaggle notebook done, smoke-tested; runs pending (Kaggle) |
 | M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | |
 | M7 | Hugging Face Hub release + Gradio demo | |
 | M8 | Technical report | |
@@ -78,7 +78,7 @@ the A1 training split holds ~474M Qwen tokens.
 .\.venv\Scripts\python.exe -m src.data.build_urdu        # Urdu pool + val + held-out PPL set from the A1 corpus
 .\.venv\Scripts\python.exe -m src.data.build_replay      # English replay pool + val + PPL set (FineWeb-Edu, streamed)
 .\.venv\Scripts\python.exe -m src.data.build_mixes --verify A2   # manifests for A1-A4 and MAIN, end-to-end check
-.\.venv\Scripts\python.exe -m src.data.export_cpt        # data/export/cpt_data.zip -> private Kaggle dataset
+.\.venv\Scripts\python.exe -m src.data.export_data       # data/export/{cpt,sft}_data.zip -> one private Kaggle dataset
 ```
 
 | Output (`data/cpt/`) | Docs | Qwen tokens | Source |
@@ -136,3 +136,35 @@ python -m src.eval.judge pairwise --a S1 --b S2                                 
 
 The judge defaults to `claude-opus-5-5` with structured JSON output; set credentials with `ant auth login` or `ANTHROPIC_API_KEY`.
 Verdicts are cached in `results/judge/`, so reruns only pay for new items.
+
+## M4 + M5: training (Kaggle GPUs)
+
+Training runs on Kaggle (2x T4, free tier); the local machine is only used for data, tests and smoke runs.
+
+1. `python -m src.data.export_data` and upload `data/export/cpt_data.zip` + `sft_data.zip` as **one private Kaggle dataset**.
+2. `notebooks/kaggle_cpt.ipynb`: baseline PPL, ablation arms A1-A4, MAIN run, PPL after CPT. *Save Version* when done.
+3. `notebooks/kaggle_sft_eval.ipynb` (inputs: the dataset + the CPT notebook's output): SFT runs S1 and S2,
+   generation for base / instruct / S2 / S1, metrics, PPL after SFT, optional judge.
+4. Download the `results_*.zip` files, unzip into the repo, commit `results/`.
+
+The same scripts run anywhere:
+
+```bash
+python -m src.train.cpt cpt.run=A2 cpt.save_merged=false          # one GPU
+torchrun --nproc_per_node 2 -m src.train.cpt cpt.run=MAIN          # two GPUs (DDP)
+python -m src.train.sft sft.run=S1                                 # from models/cpt_MAIN/merged
+python -m src.train.sft sft.run=S2                                 # from the base model (RQ2 control)
+```
+
+| | CPT (`configs/cpt.yaml`) | SFT (`configs/sft.yaml`) |
+|---|---|---|
+| Method | LoRA r=64, α=128, dropout 0.05, all linear layers | same |
+| LR / schedule | 2e-4, cosine, 3% warmup | 1e-4, cosine, 3% warmup |
+| Batch | 64 × 1,024 tokens per step | 32 conversations per step |
+| Length | 1,024 (packed) | ≤ 1,536, loss on assistant tokens only |
+| Epochs | 1 over the mix | 2 |
+| Precision | fp32 weights + fp16 (T4) / bf16 autocast, gradient checkpointing | same |
+
+Each run writes `models/<run>/adapter`, `models/<run>/merged` (bf16) and `results/{cpt,sft}/<run>.json`
+(settings, validation loss before/after per language, full log history for the loss curves).
+Runs resume from their last checkpoint automatically.
