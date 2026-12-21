@@ -1,0 +1,32 @@
+# M3: evaluation set and harness.
+extends: base.yaml
+
+eval_set:
+  out: eval_sets/bilingual_prompts.jsonl
+  qa_file: eval_sets/qa_curated.jsonl         # 10 Urdu + 10 English, written by us
+  summarization:
+    per_language: 10
+    source: csebuetnlp/xlsum (parquet conversion), test split
+    max_chars: {ur: 1800, en: 3000}           # keeps prompts well under 1024 tokens
+    min_chars: {ur: 600, en: 800}
+  translation:
+    per_direction: 10
+    source: large-traversaal/urdu-instruct, test split, category=translation
+    min_source_words: 6
+
+summarization_instruction:
+  ur: "درج ذیل خبر کا دو تین جملوں میں خلاصہ لکھیں:\n\n{text}"
+  en: "Summarize the following news article in two or three sentences:\n\n{text}"
+
+perplexity:
+  seq_len: 1024
+  batch_size: 8
+  sets:
+    urdu: data/cpt/urdu/ppl_eval.jsonl
+    english: data/cpt/english/ppl_eval.jsonl
+
+generation:
+  max_new_tokens: 512
+  do_sample: false          # greedy: deterministic and comparable across models
+  repetition_penalty: 1.1   # small models loop without it
+  batch_size: 8
