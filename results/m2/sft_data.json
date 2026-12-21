@@ -1,0 +1,222 @@
+{
+ "total": 28403,
+ "train": 26983,
+ "val": 1420,
+ "by_language": {
+  "en": 10000,
+  "ur": 13403,
+  "translation": 5000
+ },
+ "share": {
+  "en": 0.352,
+  "ur": 0.472,
+  "translation": 0.176
+ },
+ "by_task_and_lang": {
+  "brainstorm/en": 231,
+  "brainstorming/en": 505,
+  "chat/en": 153,
+  "classification/en": 554,
+  "classification/ur": 729,
+  "classify/en": 66,
+  "closed qa/en": 62,
+  "closed_qa/en": 469,
+  "coding/en": 61,
+  "creative_writing/en": 199,
+  "ethics/ur": 1562,
+  "extract/en": 41,
+  "general/en": 3000,
+  "general/ur": 4403,
+  "general_qa/en": 596,
+  "generation/en": 925,
+  "generation/ur": 1050,
+  "information_extraction/en": 404,
+  "open qa/en": 248,
+  "open_qa/en": 981,
+  "qa/ur": 1366,
+  "reasoning/ur": 1594,
+  "rewrite/en": 124,
+  "sentiment/ur": 699,
+  "summarization/en": 1292,
+  "summarization/ur": 2000,
+  "summarize/en": 89,
+  "translation/en-ur": 2182,
+  "translation/ur-en": 2818
+ },
+ "buckets": {
+  "urdu_instruct/general": {
+   "cap": 7000,
+   "kept": 7000,
+   "rejected": {
+    "prompt_language": 188,
+    "answer_language": 48
+   },
+   "tokens": {
+    "docs": 7000,
+    "tokens": 1105211,
+    "mean": 157.9,
+    "median": 153,
+    "p95": 227,
+    "max": 381
+   }
+  },
+  "urdu_instruct/translation": {
+   "cap": 4000,
+   "kept": 4000,
+   "rejected": {
+    "answer_language": 5,
+    "eval_contamination": 12
+   },
+   "tokens": {
+    "docs": 4000,
+    "tokens": 381418,
+    "mean": 95.4,
+    "median": 95,
+    "p95": 121,
+    "max": 171
+   }
+  },
+  "aya_urdu": {
+   "cap": 1000,
+   "kept": 403,
+   "rejected": {
+    "prompt_language": 66,
+    "too_long": 97,
+    "duplicate": 79,
+    "answer_language": 9
+   },
+   "tokens": {
+    "docs": 403,
+    "tokens": 223343,
+    "mean": 554.2,
+    "median": 474,
+    "p95": 1304,
+    "max": 1522
+   }
+  },
+  "alpaca/urdu": {
+   "cap": 4000,
+   "kept": 4000,
+   "rejected": {
+    "too_long": 124,
+    "answer_language": 24,
+    "prompt_language": 6,
+    "empty": 2,
+    "duplicate": 2
+   },
+   "tokens": {
+    "docs": 4000,
+    "tokens": 2697394,
+    "mean": 674.3,
+    "median": 621,
+    "p95": 1356,
+    "max": 1534
+   }
+  },
+  "alpaca/english": {
+   "cap": 3000,
+   "kept": 3000,
+   "rejected": {
+    "answer_language": 1,
+    "empty": 2
+   },
+   "tokens": {
+    "docs": 3000,
+    "tokens": 739600,
+    "mean": 246.5,
+    "median": 231,
+    "p95": 460,
+    "max": 649
+   }
+  },
+  "alpaca/translation": {
+   "cap": 1000,
+   "kept": 1000,
+   "rejected": {
+    "answer_language": 5
+   },
+   "tokens": {
+    "docs": 1000,
+    "tokens": 211569,
+    "mean": 211.6,
+    "median": 123,
+    "p95": 587,
+    "max": 711
+   }
+  },
+  "dolly": {
+   "cap": 4000,
+   "kept": 4000,
+   "rejected": {
+    "too_long": 23,
+    "empty": 2,
+    "duplicate": 19
+   },
+   "tokens": {
+    "docs": 4000,
+    "tokens": 847369,
+    "mean": 211.8,
+    "median": 147,
+    "p95": 587,
+    "max": 1526
+   }
+  },
+  "no_robots": {
+   "cap": 2000,
+   "kept": 2000,
+   "rejected": {
+    "duplicate": 12,
+    "too_long": 9
+   },
+   "tokens": {
+    "docs": 2000,
+    "tokens": 619527,
+    "mean": 309.8,
+    "median": 261,
+    "p95": 647,
+    "max": 1495
+   }
+  },
+  "xlsum/urdu": {
+   "cap": 2000,
+   "kept": 2000,
+   "rejected": {
+    "too_long": 2,
+    "eval_contamination": 1,
+    "duplicate": 1
+   },
+   "tokens": {
+    "docs": 2000,
+    "tokens": 1534923,
+    "mean": 767.5,
+    "median": 720,
+    "p95": 1201,
+    "max": 1505
+   }
+  },
+  "xlsum/english": {
+   "cap": 1000,
+   "kept": 1000,
+   "rejected": {
+    "eval_contamination": 8
+   },
+   "tokens": {
+    "docs": 1000,
+    "tokens": 466577,
+    "mean": 466.6,
+    "median": 458,
+    "p95": 702,
+    "max": 886
+   }
+  }
+ },
+ "tokens": {
+  "docs": 28403,
+  "tokens": 8826931,
+  "mean": 310.8,
+  "median": 184,
+  "p95": 985,
+  "max": 1534
+ },
+ "decontaminated_against": "eval_sets/bilingual_prompts.jsonl"
+}

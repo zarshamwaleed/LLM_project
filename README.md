@@ -10,8 +10,8 @@ The full plan, module list and experiment matrix are in [PLAN.md](PLAN.md).
 |---|---|---|
 | M0 | Setup, environment, tokenizer and throughput measurements, token budgets | done (GPU benchmark: run `notebooks/kaggle_m0_benchmark.ipynb`) |
 | M1 | CPT data: cleaning, English replay, mixes, held-out eval sets | done (upload `data/export/cpt_data.zip` to Kaggle) |
-| M2 | SFT data | |
-| M3 | Evaluation harness + bilingual prompt set, baselines | |
+| M2 | SFT data | done |
+| M3 | Evaluation harness + bilingual prompt set, baselines | harness done; baselines: generation local, PPL + judge pending |
 | M4 | Continual pre-training (ablation arms + main run) | |
 | M5 | Supervised fine-tuning (CPT→SFT and direct SFT) | |
 | M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | |
@@ -96,3 +96,43 @@ Smaller runs use a prefix of the same shuffled pools, so every run's data is a s
 Cleaning on top of A1 (`src/data/clean_cpt.py`): mojibake repair, HTML tags/entities, URLs/e-mails, lines with U+FFFD,
 A1 normaliser, documents < 200 chars or < 70% Arabic script dropped. Pool documents that are near-duplicates (>= 50% of their
 13-grams) of an evaluation document are removed. Per-step statistics: `results/m1/*.json`.
+
+## M2: SFT data
+
+```powershell
+.\.venv\Scripts\python.exe -m src.eval.build_eval_set    # M3's eval set first: SFT data is decontaminated against it
+.\.venv\Scripts\python.exe -m src.data.build_sft         # data/sft/{train,val}.jsonl
+```
+
+28,403 chat examples (26,983 train / 1,420 val, 8.8M tokens with the template; max 1,536 tokens):
+**47% Urdu, 35% English, 18% translation**. Every example carries the same bilingual system prompt (`configs/base.yaml`).
+
+| Source | Licence | Examples | Use |
+|---|---|---:|---|
+| `large-traversaal/urdu-instruct` | CC BY-SA 4.0 | 7,000 + 4,000 | Urdu QA, reasoning, generation, ...; en↔ur translation |
+| `CohereLabs/aya_dataset` (Urdu) | Apache-2.0 | 403 | human-written Urdu |
+| `Telugu-LLM-Labs/urdu_alpaca_yahma_cleaned_filtered` | (Alpaca, CC BY-NC 4.0) | 4,000 + 3,000 + 1,000 | Urdu / English / translation (disjoint rows) |
+| `databricks/databricks-dolly-15k` | CC BY-SA 3.0 | 4,000 | English |
+| `HuggingFaceH4/no_robots` | CC BY-NC 4.0 | 2,000 | English |
+| `csebuetnlp/xlsum` (train) | CC BY-NC-SA 4.0 | 2,000 + 1,000 | Urdu / English summarisation |
+
+Filters: prompt and answer must be in the expected language (translation: target side), duplicates, length,
+and decontamination against the eval set (13-gram overlap or a verbatim eval translation sentence: 21 removed).
+OPUS-100 en-ur was dropped: it is mostly Quran translations. Statistics: `results/m2/sft_data.json`; spot check: `results/m2/samples.md`.
+
+## M3: evaluation
+
+60 prompts (`eval_sets/bilingual_prompts.jsonl`): QA (our own, with references), summarisation (XL-Sum test), translation
+(urdu-instruct test), each 10 Urdu-side + 10 English-side.
+
+```powershell
+python -m src.eval.perplexity --model Qwen/Qwen2.5-0.5B --label base            # Urdu + English held-out PPL
+python -m src.eval.generate   --model Qwen/Qwen2.5-0.5B-Instruct --label instruct
+python -m src.eval.generate   --model Qwen/Qwen2.5-0.5B --label base --mode base # completion template for the base model
+python -m src.eval.metrics    --label instruct --label base                      # language consistency, chrF++, truncation
+python -m src.eval.judge score --label instruct                                  # LLM-as-a-Judge, 1-5 rubric
+python -m src.eval.judge pairwise --a S1 --b S2                                  # A/B with randomised order
+```
+
+The judge defaults to `claude-opus-5-5` with structured JSON output; set credentials with `ant auth login` or `ANTHROPIC_API_KEY`.
+Verdicts are cached in `results/judge/`, so reruns only pay for new items.

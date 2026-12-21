@@ -23,3 +23,9 @@ langid:
   min_letters: 20          # shorter texts are labelled "unknown"
   urdu_threshold: 0.70     # share of Arabic-script letters to call it Urdu
   english_threshold: 0.70  # share of Latin letters to call it English
+
+# One system prompt for SFT data, evaluation and the demo.
+chat:
+  system_prompt: >-
+    You are a helpful assistant who speaks Urdu and English. Reply in the same
+    language as the user's message, unless the user asks for a translation.

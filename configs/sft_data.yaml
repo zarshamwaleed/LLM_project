@@ -1,0 +1,51 @@
+# M2: bilingual SFT data (src/data/build_sft.py).
+extends: base.yaml
+
+sft_data:
+  out_dir: data/sft
+  val_fraction: 0.05
+  max_tokens: 1536            # whole conversation incl. system prompt, Qwen chat template
+  min_response_chars: 2
+  eval_set: eval_sets/bilingual_prompts.jsonl   # decontamination target (M3)
+
+  # Per source: how many examples to keep after filtering. Shares of the
+  # default mix: ~48% Urdu, ~35% English, ~17% translation.
+  sources:
+    urdu_instruct:            # large-traversaal/urdu-instruct (CC BY-SA 4.0), Urdu-written
+      general_max: 7000       # generation, qa, reasoning, classification, sentiment, ethics
+      translation_max: 4000   # its translation category, both directions
+    aya_urdu:                 # CohereLabs/aya_dataset (Apache-2.0), human-written Urdu
+      max: 1000
+    alpaca_parallel:          # Telugu-LLM-Labs/urdu_alpaca_yahma_cleaned_filtered: Alpaca in English + Urdu
+      urdu_max: 4000          # disjoint row sets for the three uses
+      english_max: 3000
+      translation_max: 1000   # paragraph-level en<->ur pairs built from the parallel columns
+      translation_max_chars: 700
+    dolly:                    # databricks/databricks-dolly-15k (CC BY-SA 3.0)
+      max: 4000
+    no_robots:                # HuggingFaceH4/no_robots (CC BY-NC 4.0)
+      max: 2000
+    xlsum:                    # csebuetnlp/xlsum train split (CC BY-NC-SA 4.0)
+      urdu_max: 2000
+      english_max: 1000
+      chars: {ur: [500, 1600], en: [700, 3000]}
+
+  templates:
+    summarization:
+      ur:
+        - "درج ذیل خبر کا دو تین جملوں میں خلاصہ لکھیں:\n\n{text}"
+        - "اس مضمون کا مختصر خلاصہ بیان کریں۔\n\n{text}"
+        - "{text}\n\nاوپر دی گئی خبر کا خلاصہ ایک دو جملوں میں لکھیں۔"
+      en:
+        - "Summarize the following news article in two or three sentences:\n\n{text}"
+        - "Write a brief summary of this article.\n\n{text}"
+        - "{text}\n\nSummarize the article above in one or two sentences."
+    translation:
+      en-ur:
+        - "Translate the following text into Urdu:\n\n{src}"
+        - "درج ذیل انگریزی متن کا اردو میں ترجمہ کریں:\n\n{src}"
+        - "Translate to Urdu: {src}"
+      ur-en:
+        - "Translate the following Urdu text into English:\n\n{src}"
+        - "درج ذیل اردو متن کا انگریزی میں ترجمہ کریں:\n\n{src}"
+        - "Translate to English: {src}"
