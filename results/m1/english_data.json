@@ -1,0 +1,63 @@
+{
+ "settings": {
+  "dataset": "HuggingFaceFW/fineweb-edu",
+  "config": "sample-10BT",
+  "split": "train",
+  "text_field": "text",
+  "shuffle_buffer": 10000,
+  "min_chars": 200,
+  "max_chars": 20000,
+  "ppl_eval_docs": 500,
+  "val_max_tokens": 300000
+ },
+ "seed": 1234,
+ "target_pool_tokens": 17875000,
+ "cleaning": {
+  "docs_in": 23338,
+  "bytes_in": 111074473,
+  "docs_out": 22731,
+  "bytes_out": 87582297,
+  "docs_changed_by_step": {
+   "html": 80,
+   "tidy": 386,
+   "broken_unicode_lines": 11
+  },
+  "bytes_removed_by_step": {
+   "html": 8949,
+   "tidy": 3534,
+   "broken_unicode_lines": 8720
+  },
+  "docs_dropped_by_reason": {
+   "long": 607
+  }
+ },
+ "dropped_after_cleaning": {
+  "eval_overlap": 2,
+  "duplicate": 1
+ },
+ "ppl_eval": {
+  "docs": 500,
+  "tokens": 380378,
+  "mean": 760.8,
+  "median": 578,
+  "p95": 2106,
+  "max": 4540
+ },
+ "val": {
+  "docs": 339,
+  "tokens": 301649,
+  "mean": 889.8,
+  "median": 651,
+  "p95": 2601,
+  "max": 3993
+ },
+ "pool": {
+  "docs": 21889,
+  "tokens": 17853603,
+  "mean": 815.6,
+  "median": 604,
+  "p95": 2295,
+  "max": 5961
+ },
+ "seconds": 552.2
+}

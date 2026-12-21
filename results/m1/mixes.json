@@ -1,0 +1,60 @@
+{
+ "seq_len": 1024,
+ "pools_sha256": {
+  "urdu": "a6ea2353fc1722155b98eb7e27275515d6739ba3c0aa12d754c2c1f96d8fef03",
+  "english": "63a6acc068860faab1f0b30dbfc97658d433a6f8114fc4a62e559bf8ebad691c"
+ },
+ "runs": {
+  "A1": {
+   "target_tokens": 11000000,
+   "total_tokens": 11001534,
+   "urdu_tokens": 5501131,
+   "english_tokens": 5500403,
+   "urdu_share": 0.5,
+   "urdu_docs": 5495,
+   "english_docs": 6836,
+   "blocks": 10743
+  },
+  "A2": {
+   "target_tokens": 11000000,
+   "total_tokens": 11000622,
+   "urdu_tokens": 8250184,
+   "english_tokens": 2750438,
+   "urdu_share": 0.75,
+   "urdu_docs": 8380,
+   "english_docs": 3377,
+   "blocks": 10742,
+   "verified_blocks": 10742
+  },
+  "A3": {
+   "target_tokens": 11000000,
+   "total_tokens": 11000848,
+   "urdu_tokens": 9900517,
+   "english_tokens": 1100331,
+   "urdu_share": 0.9,
+   "urdu_docs": 10047,
+   "english_docs": 1298,
+   "blocks": 10743
+  },
+  "A4": {
+   "target_tokens": 11000000,
+   "total_tokens": 11000199,
+   "urdu_tokens": 11000199,
+   "english_tokens": 0,
+   "urdu_share": 1.0,
+   "urdu_docs": 11181,
+   "english_docs": 0,
+   "blocks": 10742
+  },
+  "MAIN": {
+   "target_tokens": 55000000,
+   "total_tokens": 55002849,
+   "urdu_tokens": 41250663,
+   "english_tokens": 13752186,
+   "urdu_share": 0.75,
+   "urdu_docs": 42077,
+   "english_docs": 16855,
+   "blocks": 53713
+  }
+ }
+}

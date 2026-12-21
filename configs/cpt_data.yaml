@@ -1,0 +1,38 @@
+# M1: CPT data (src/data/build_urdu.py, build_replay.py, build_mixes.py).
+extends: base.yaml
+
+cpt_data:
+  out_dir: data/cpt
+  seq_len: 1024
+  budget_file: results/budget.json   # from src.tools.budget (M0)
+  pool_margin: 1.3                   # pools hold 1.3x what the largest run needs,
+                                     # so a faster measured GPU does not force a rebuild
+  decontam_ngram: 13                 # word n-gram size for train/eval overlap checks
+  decontam_min_fraction: 0.5         # drop a pool doc if >= 50% of its n-grams occur in eval docs
+
+  urdu:
+    min_chars: 200            # A1 used 100; 200 also drops most one-line Wikipedia stubs
+    min_arabic_ratio: 0.70    # share of Arabic-script letters a document needs
+    sample_margin: 1.7        # over-sample A1 train.txt by this factor, then trim
+                              # (~1/3 of sampled docs are dropped as too short)
+    ppl_eval_docs: 500        # held-out PPL set, sampled from A1 test.txt
+    val_max_tokens: 300000    # CPT validation set, sampled from A1 val.txt
+
+  english:
+    dataset: HuggingFaceFW/fineweb-edu
+    config: sample-10BT
+    split: train
+    text_field: text
+    shuffle_buffer: 10000
+    min_chars: 200
+    max_chars: 20000          # skip very long pages so one document cannot dominate
+    ppl_eval_docs: 500
+    val_max_tokens: 300000
+
+  # tokens: "arm" / "main" take the numbers from budget_file; an integer overrides.
+  runs:
+    A1:   {urdu_share: 0.50, tokens: arm}
+    A2:   {urdu_share: 0.75, tokens: arm}
+    A3:   {urdu_share: 0.90, tokens: arm}
+    A4:   {urdu_share: 1.00, tokens: arm}
+    MAIN: {urdu_share: 0.75, tokens: main}

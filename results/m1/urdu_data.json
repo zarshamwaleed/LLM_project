@@ -1,0 +1,99 @@
+{
+ "settings": {
+  "min_chars": 200,
+  "min_arabic_ratio": 0.7,
+  "sample_margin": 1.7,
+  "ppl_eval_docs": 500,
+  "val_max_tokens": 300000
+ },
+ "seed": 1234,
+ "ppl_eval": {
+  "source": "A1 test.txt",
+  "cleaning": {
+   "docs_in": 731,
+   "bytes_in": 1309046,
+   "docs_out": 500,
+   "bytes_out": 1252041,
+   "docs_changed_by_step": {
+    "urls_emails": 4,
+    "normalize": 5,
+    "html": 1
+   },
+   "bytes_removed_by_step": {
+    "urls_emails": 376,
+    "normalize": 7,
+    "html": 5
+   },
+   "docs_dropped_by_reason": {
+    "short": 225,
+    "not_urdu": 6
+   }
+  },
+  "docs": 500,
+  "tokens": 468820,
+  "mean": 937.6,
+  "median": 475,
+  "p95": 2576,
+  "max": 16336
+ },
+ "val": {
+  "source": "A1 val.txt",
+  "cleaning": {
+   "docs_in": 431,
+   "bytes_in": 831725,
+   "docs_out": 299,
+   "bytes_out": 800277,
+   "docs_changed_by_step": {},
+   "bytes_removed_by_step": {},
+   "docs_dropped_by_reason": {
+    "short": 130,
+    "not_urdu": 2
+   }
+  },
+  "docs": 299,
+  "tokens": 300096,
+  "mean": 1003.7,
+  "median": 456,
+  "p95": 2010,
+  "max": 34324
+ },
+ "pool": {
+  "source": "A1 train.txt",
+  "target_tokens": 53625000,
+  "keep_probability": 0.19251,
+  "cleaning": {
+   "docs_in": 133044,
+   "bytes_in": 237102523,
+   "docs_out": 87366,
+   "bytes_out": 225506298,
+   "docs_changed_by_step": {
+    "urls_emails": 205,
+    "normalize": 206,
+    "broken_unicode_lines": 52,
+    "html": 13
+   },
+   "bytes_removed_by_step": {
+    "urls_emails": 9538,
+    "normalize": 464,
+    "broken_unicode_lines": 122992,
+    "html": 102
+   },
+   "docs_dropped_by_reason": {
+    "short": 44259,
+    "not_urdu": 1419
+   }
+  },
+  "dropped_after_cleaning": {
+   "eval_overlap": 316,
+   "duplicate": 0
+  },
+  "sampled_tokens_before_trim": 84729367,
+  "docs": 55259,
+  "tokens": 53570843,
+  "mean": 969.5,
+  "median": 483,
+  "p95": 2525,
+  "max": 153105
+ },
+ "seconds": 237.0
+}

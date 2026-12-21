@@ -8,11 +8,11 @@ __pycache__/
 .env
 
 # Large artefacts (kept out of git; see README for where they live)
-data/
-models/
-outputs/
-runs/
-wandb/
+/data/
+/models/
+/outputs/
+/runs/
+/wandb/
 *.safetensors
 *.pt
 *.bin
