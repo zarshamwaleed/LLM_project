@@ -93,6 +93,9 @@ async function load() {
     self.postMessage({ type: "progress", loaded, total, retrying }));
   self.postMessage({ type: "preparing" });
   chat = await pipeline("text-generation", MODEL, opts);
+  // The first run on WebGPU compiles the model's shaders, which freezes the page for seconds. Do it
+  // here, while "Starting the model…" is showing, so the first real answer and the animations are smooth.
+  if (opts.device === "webgpu") await chat([{ role: "user", content: "Hi" }], { max_new_tokens: 2 });
   self.postMessage({ type: "ready", device: opts.device });
 }
 

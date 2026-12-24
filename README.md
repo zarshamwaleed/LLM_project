@@ -213,6 +213,6 @@ on a free account. The published demo is instead a free static Space
 ([m-faizananwar/urdu-english-chat](https://huggingface.co/spaces/m-faizananwar/urdu-english-chat)) that runs an ONNX copy of the
 chat model in the browser with Transformers.js
 ([m-faizananwar/qwen2.5-0.5b-urdu-english-chat-onnx](https://huggingface.co/m-faizananwar/qwen2.5-0.5b-urdu-english-chat-onnx):
-half precision for WebGPU, 4-bit fallback). Its files are in `space_static/`; the conversion scripts are `tools/local/onnx_fp16.py` and `tools/local/onnx_q4.py`. Repos are created **private**; switch them to public on the Hub (or pass `--public`)
+half precision for WebGPU, 4-bit fallback). Its source is in `space_app/` (React + Vite; `npm install && npm run build`, then upload `dist/` to the Space); the conversion scripts are `tools/local/onnx_fp16.py` and `tools/local/onnx_q4.py`. Repos are created **private**; switch them to public on the Hub (or pass `--public`)
 when you are ready to share. Model cards are generated from the results tables. Licence: CC BY-NC-SA 4.0
 (non-commercial training data).
