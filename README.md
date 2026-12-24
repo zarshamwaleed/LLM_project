@@ -15,7 +15,7 @@ The full plan, module list and experiment matrix are in [PLAN.md](PLAN.md).
 | M4 | Continual pre-training (ablation arms A1-A4 + MAIN) | done (one RTX 4060, see below) |
 | M5 | Supervised fine-tuning (S1: CPT→SFT, S2: direct SFT) | done |
 | M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | done: `results/final/summary.md`, `report/figures/` |
-| M7 | Hugging Face Hub release + Gradio demo | models uploaded (private); the Gradio Space needs a Hugging Face PRO plan |
+| M7 | Hugging Face Hub release + demo | done: 3 public model repos, plus a browser demo ([Space](https://huggingface.co/spaces/m-faizananwar/urdu-english-chat)) |
 | M8 | Technical report | done: `report/report.md`, `report/LLM_Project_Report.docx` / `.pdf`, LaTeX in `report/latex/` |
 
 ## Layout
@@ -209,6 +209,10 @@ hf auth login                              # or set HF_TOKEN (write access)
 
 Publishes the merged CPT model, the merged chat model (S1), its LoRA adapter and a Gradio Space (`app/`, CPU) whose
 `MODEL_ID` points at the chat model. Hugging Face now requires a PRO plan to host Gradio Spaces, so the Space step fails
-on a free account; the three model repos are published. Repos are created **private**; switch them to public on the Hub (or pass `--public`)
+on a free account. The published demo is instead a free static Space
+([m-faizananwar/urdu-english-chat](https://huggingface.co/spaces/m-faizananwar/urdu-english-chat)) that runs an ONNX copy of the
+chat model in the browser with Transformers.js
+([m-faizananwar/qwen2.5-0.5b-urdu-english-chat-onnx](https://huggingface.co/m-faizananwar/qwen2.5-0.5b-urdu-english-chat-onnx):
+half precision for WebGPU, 4-bit fallback). Its files are in `space_static/`; the conversion scripts are `tools/local/onnx_fp16.py` and `tools/local/onnx_q4.py`. Repos are created **private**; switch them to public on the Hub (or pass `--public`)
 when you are ready to share. Model cards are generated from the results tables. Licence: CC BY-NC-SA 4.0
 (non-commercial training data).

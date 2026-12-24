@@ -189,4 +189,5 @@ The judge gave our final model a low overall score on most prompts. The main fai
 ## 7. Reproducibility
 
 Every step is a script with a configuration file and a fixed random seed, and each writes its results to the
-`results/` folder. The README gives one command per step, and the trained models are published on Hugging Face.
+`results/` folder. The README gives one command per step. The trained models are published on Hugging Face under m-faizananwar, and a demo that
+runs the chat model in the browser is at https://huggingface.co/spaces/m-faizananwar/urdu-english-chat.
