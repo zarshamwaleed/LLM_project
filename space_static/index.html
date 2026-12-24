@@ -39,7 +39,7 @@
     It runs entirely in your browser, so nothing you type leaves your device. As a small research model, it can get facts wrong.
     <a href="https://github.com/zarshamwaleed/LLM_project" target="_blank" rel="noopener">Code and report on GitHub</a></p>
   <div class="status" id="status">
-    <div id="statusText">The model is a one-time download of about 1 GB, then your browser keeps it.</div>
+    <div id="statusText">The model is a one-time download of about 1 GB, then your browser keeps it. If the download is interrupted, reloading resumes it.</div>
     <div class="bar" id="bar" hidden><div id="fill"></div></div>
     <div style="margin-top:10px"><button id="loadBtn">Load the model</button></div>
   </div>
@@ -83,7 +83,9 @@ worker.onmessage = ({ data }) => {
   if (data.type === "progress") {
     const pct = Math.round(100 * data.loaded / data.total);
     $("fill").style.width = pct + "%";
-    $("statusText").textContent = `Downloading the model… ${pct}% (${(data.loaded / 1e9).toFixed(2)} of ${(data.total / 1e9).toFixed(2)} GB)` + (pending ? " Your question will be answered as soon as it has loaded." : "");
+    $("statusText").textContent = `Downloading the model… ${pct}% (${(data.loaded / 1e9).toFixed(2)} of ${(data.total / 1e9).toFixed(2)} GB)` + (data.retrying ? " Connection problem, retrying…" : "") + (pending ? " Your question will be answered as soon as it has loaded." : "");
+  } else if (data.type === "preparing") {
+    $("fill").style.width = "100%"; $("statusText").textContent = "Starting the model…" + (pending ? " Your question will be answered in a moment." : "");
   } else if (data.type === "ready") {
     ready = true; loading = false; $("status").hidden = true; $("input").focus();
     if (data.device !== "webgpu") add("assistant", "Your browser has no WebGPU, so a lower-quality 4-bit version is running on the CPU. Answers will be slower and less accurate, especially in Urdu. Chrome or Edge on a computer gives the best results.");

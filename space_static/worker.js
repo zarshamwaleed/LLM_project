@@ -33,23 +33,66 @@ if (navigator.storage?.getDirectory) {
 }
 
 const MODEL = "m-faizananwar/qwen2.5-0.5b-urdu-english-chat-onnx";
+const BASE = self.MODEL_BASE || `https://huggingface.co/${MODEL}/resolve/main/`;
 let chat = null;
+
+// Download the large weights file in chunks into OPFS, retrying failed chunks and resuming
+// after an interruption or page reload. transformers.js then finds it in the cache.
+async function downloadResumable(url, onProgress) {
+  if (!navigator.storage?.getDirectory) return;
+  const d = await opfsCache.dir(), k = opfsCache.key(url);
+  try { if ((await (await d.getFileHandle(k)).getFile()).size) return; } catch {}
+  const head = await fetch(url, { headers: { Range: "bytes=0-0" } });
+  const total = Number((head.headers.get("content-range") || "").split("/")[1]);
+  if (!total) return; // no range support: let transformers.js download it normally
+  const part = await d.getFileHandle(k + ".part", { create: true });
+  // Write in place with a sync access handle (dedicated workers); it avoids the browser copying the whole file per write.
+  const sync = part.createSyncAccessHandle ? await part.createSyncAccessHandle() : null;
+  let done = sync ? sync.getSize() : (await part.getFile()).size;
+  try {
+  const CHUNK = 32 * 1024 * 1024;
+  while (done < total) {
+    const end = Math.min(done + CHUNK, total) - 1;
+    let buf = null;
+    for (let attempt = 0; attempt < 8 && !buf; attempt++) {
+      try {
+        const r = await fetch(url, { headers: { Range: `bytes=${done}-${end}` } });
+        if (r.status !== 206) throw new Error("HTTP " + r.status);
+        buf = await r.arrayBuffer();
+        if (buf.byteLength !== end - done + 1) throw new Error("short read");
+      } catch (e) {
+        buf = null;
+        onProgress(done, total, true);
+        await new Promise((res) => setTimeout(res, Math.min(30000, 1000 * 2 ** attempt)));
+      }
+    }
+    if (!buf) throw new Error("the download keeps failing; check your connection and reload the page to resume");
+    if (sync) { sync.write(new Uint8Array(buf), { at: done }); sync.flush(); }
+    else {
+      const w = await part.createWritable({ keepExistingData: true });
+      await w.write({ type: "write", position: done, data: buf });
+      await w.close();
+    }
+    done += buf.byteLength;
+    onProgress(done, total, false);
+  }
+  } finally { sync?.close(); }
+  if (part.move) await part.move(k);
+  else {
+    const w = await (await d.getFileHandle(k, { create: true })).createWritable();
+    await (await part.getFile()).stream().pipeTo(w);
+    await d.removeEntry(k + ".part");
+  }
+  for await (const name of d.keys()) if (name.endsWith(".crswap")) d.removeEntry(name).catch(() => {});
+}
 
 async function load() {
   const webgpu = !!(navigator.gpu && (await navigator.gpu.requestAdapter().catch(() => null)));
   const opts = webgpu ? { device: "webgpu", dtype: "fp16" } : { device: "wasm", dtype: "q4" };
-  const files = {};
-  chat = await pipeline("text-generation", MODEL, {
-    ...opts,
-    progress_callback: (p) => {
-      if (p.status === "progress" && p.total) {
-        files[p.file] = [p.loaded, p.total];
-        let l = 0, t = 0;
-        for (const [a, b] of Object.values(files)) { l += a; t += b; }
-        self.postMessage({ type: "progress", loaded: l, total: t });
-      }
-    },
-  });
+  await downloadResumable(BASE + `onnx/model_${opts.dtype}.onnx`, (loaded, total, retrying) =>
+    self.postMessage({ type: "progress", loaded, total, retrying }));
+  self.postMessage({ type: "preparing" });
+  chat = await pipeline("text-generation", MODEL, opts);
   self.postMessage({ type: "ready", device: opts.device });
 }
 
