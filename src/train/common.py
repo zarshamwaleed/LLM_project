@@ -38,7 +38,9 @@ def load_trainable_model(model_id: str, method: str, lora_cfg: dict | None):
 
         model = get_peft_model(model, LoraConfig(
             r=lora_cfg["r"], lora_alpha=lora_cfg["alpha"], lora_dropout=lora_cfg["dropout"],
-            target_modules=lora_cfg["target_modules"], task_type="CAUSAL_LM"))
+            target_modules=lora_cfg["target_modules"], task_type="CAUSAL_LM",
+            # base Qwen never trained the chat tokens: let LoRA learn their embeddings so the model can stop
+            trainable_token_indices=lora_cfg.get("trainable_tokens") or None))
         model.print_trainable_parameters()
     elif method != "full":
         raise ValueError(f"unknown method {method!r}")

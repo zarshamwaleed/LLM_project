@@ -1,0 +1,24 @@
+{
+ "label": "instruct",
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "adapter": null,
+ "seq_len": 1024,
+ "sets": {
+  "urdu": {
+   "ppl": 15.6237,
+   "loss": 2.74879,
+   "tokens": 468534,
+   "blocks": 458,
+   "bits_per_byte": 1.48505,
+   "seconds": 28.0
+  },
+  "english": {
+   "ppl": 15.7493,
+   "loss": 2.7568,
+   "tokens": 379533,
+   "blocks": 371,
+   "bits_per_byte": 0.84269,
+   "seconds": 22.7
+  }
+ }
+}
