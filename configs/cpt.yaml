@@ -22,7 +22,7 @@ cpt:
     learning_rate: 2.0e-4        # full fine-tuning: use ~2e-5
     lr_scheduler_type: cosine
     warmup: 0.03                 # fraction of total steps
-    micro_batch: 8               # per GPU; lower if out of memory
+    micro_batch: 2               # per GPU; lower if out of memory
     tokens_per_step: 65536       # 64 blocks of 1024 per optimiser step (across GPUs)
     weight_decay: 0.0
     max_grad_norm: 1.0

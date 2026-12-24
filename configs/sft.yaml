@@ -21,13 +21,14 @@ sft:
     alpha: 128
     dropout: 0.05
     target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+    trainable_tokens: [151644, 151645]   # <|im_start|>, <|im_end|>
 
   train:
     learning_rate: 1.0e-4
     lr_scheduler_type: cosine
     warmup: 0.03
     epochs: 2
-    micro_batch: 4               # per GPU
+    micro_batch: 1               # per GPU
     examples_per_step: 32        # conversations per optimiser step (across GPUs)
     weight_decay: 0.0
     max_grad_norm: 1.0

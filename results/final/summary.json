@@ -1,0 +1,46 @@
+{
+ "ppl": {
+  "base": {
+   "urdu": 14.6205,
+   "english": 14.9012
+  },
+  "cpt_A1": {
+   "urdu": 7.4224,
+   "english": 14.7212
+  },
+  "cpt_A2": {
+   "urdu": 7.0372,
+   "english": 14.8677
+  },
+  "cpt_A3": {
+   "urdu": 6.8516,
+   "english": 15.0677
+  },
+  "cpt_A4": {
+   "urdu": 6.7432,
+   "english": 16.1275
+  },
+  "cpt_MAIN": {
+   "urdu": 5.1345,
+   "english": 15.0368
+  },
+  "instruct": {
+   "urdu": 15.6237,
+   "english": 15.7493
+  },
+  "sft_S1": {
+   "urdu": 5.7835,
+   "english": 15.9913
+  },
+  "sft_S2": {
+   "urdu": 9.187,
+   "english": 16.0592
+  }
+ },
+ "figures": [
+  "C:\\LLM_work\\LLM_project\\report\\figures\\cpt_loss.png",
+  "C:\\LLM_work\\LLM_project\\report\\figures\\rq1_tradeoff.png",
+  "C:\\LLM_work\\LLM_project\\report\\figures\\judge_scores.png",
+  "C:\\LLM_work\\LLM_project\\report\\figures\\sft_loss.png"
+ ]
+}
