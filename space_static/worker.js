@@ -96,6 +96,19 @@ async function load() {
   self.postMessage({ type: "ready", device: opts.device });
 }
 
+// Turn the page's answer settings into generation options, clamping anything out of range.
+function generationOptions(set = {}) {
+  const num = (v, lo, hi, d) => (Number.isFinite(Number(v)) ? Math.min(hi, Math.max(lo, Number(v))) : d);
+  const temperature = num(set.temperature, 0, 2, 0);
+  const opts = {
+    max_new_tokens: Math.round(num(set.max_new_tokens, 1, 1024, 256)),
+    repetition_penalty: num(set.repetition_penalty, 1, 2, 1.1),
+    do_sample: temperature > 0,
+  };
+  if (opts.do_sample) { opts.temperature = temperature; opts.top_p = num(set.top_p, 0.05, 1, 0.9); }
+  return opts;
+}
+
 self.onmessage = async ({ data }) => {
   if (data.type === "load") {
     try { await load(); } catch (e) { self.postMessage({ type: "error", message: String(e?.message || e) }); }
@@ -107,7 +120,7 @@ self.onmessage = async ({ data }) => {
         skip_prompt: true, skip_special_tokens: true,
         callback_function: (text) => self.postMessage({ type: "token", text }),
       });
-      await chat(data.messages, { max_new_tokens: 256, do_sample: false, repetition_penalty: 1.1, streamer });
+      await chat(data.messages, { ...generationOptions(data.settings), streamer });
       self.postMessage({ type: "done" });
     } catch (e) { self.postMessage({ type: "error", message: String(e?.message || e) }); }
   }

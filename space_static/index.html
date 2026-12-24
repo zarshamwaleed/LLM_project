@@ -1,122 +1,262 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Urdu–English Chat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "react": "https://esm.sh/react@18.3.1",
+  "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+  "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1",
+  "htm": "https://esm.sh/htm@3.1.1",
+  "border-beam": "./vendor/border-beam/index.es.js",
+  "thinking-orbs": "./vendor/thinking-orbs/index.es.js",
+  "bot-avatars": "./vendor/bot-avatars/index.es.js"
+} }
+</script>
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2433; --muted:#667085; --line:#e4e7ec; --accent:#1f7a5a; --me:#e8f3ee; }
+  :root { --bg:#0b0d12; --card:#12151d; --card2:#171b25; --ink:#e7eaf0; --muted:#8b93a7; --line:#242a38; --accent:#4fd1b5; --accent-ink:#06261f; --me:#1b2a2a; --danger:#f38b8b; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin:0; font-family: Inter, system-ui, sans-serif; background:var(--bg); color:var(--ink); }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 140px; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
-  .status { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
-  .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 8px; overflow: hidden; }
-  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
-  button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
-  button.ghost { background: var(--card); color: var(--accent); }
-  button:disabled { opacity: .5; cursor: default; }
-  #log { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .msg { padding: 10px 14px; border-radius: 12px; max-width: 88%; white-space: pre-wrap; line-height: 1.6; background: var(--card); border: 1px solid var(--line); }
-  .msg.user { align-self: flex-end; background: var(--me); border-color: #cfe5da; }
-  .msg[dir="rtl"] { font-family: "Noto Nastaliq Urdu", serif; line-height: 2.2; }
-  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .examples button { font-size: 13px; }
-  form { position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, var(--bg) 30%); padding: 20px 16px 16px; }
-  .row { max-width: 760px; margin: 0 auto; display: flex; gap: 8px; }
-  textarea { flex: 1; font: inherit; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: none; height: 48px; background: var(--card); }
-  .note { max-width: 760px; margin: 6px auto 0; color: var(--muted); font-size: 12px; }
+  html, body { margin: 0; background: radial-gradient(1200px 600px at 50% -200px, #17202b 0%, var(--bg) 60%) fixed, var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 28px 16px 190px; }
+  a { color: var(--accent); }
+  header { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+  header h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.55; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .status { display: flex; gap: 14px; align-items: center; font-size: 14px; line-height: 1.5; }
+  .status .grow { flex: 1; min-width: 0; }
+  .status.error { border-color: #5a2b2b; color: var(--danger); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #4fd1b5, #6ea8ff); transition: width .25s; }
+  button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: 8px 16px; cursor: pointer; font-weight: 600; }
+  button.ghost { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 500; }
+  button.ghost:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .chips button { font-size: 13px; border-radius: 999px; padding: 7px 14px; background: var(--card); }
+  .urdu { font-family: "Noto Nastaliq Urdu", serif; }
+  details.settings { margin-top: 14px; }
+  details.settings summary { cursor: pointer; font-weight: 600; font-size: 14px; list-style: none; display: flex; justify-content: space-between; }
+  details.settings summary::after { content: "▾"; color: var(--muted); }
+  details.settings[open] summary::after { content: "▴"; }
+  .set { display: grid; grid-template-columns: 180px 1fr 52px; align-items: center; gap: 4px 12px; margin-top: 14px; font-size: 14px; }
+  .set input[type=range] { width: 100%; accent-color: var(--accent); }
+  .set output { text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .set.off { opacity: .4; }
+  .hint { color: var(--muted); font-size: 12px; margin: 0; grid-column: 1 / -1; line-height: 1.45; }
+  .setfoot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  #log { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { padding: 11px 15px; border-radius: 16px; max-width: 88%; white-space: pre-wrap; line-height: 1.65; background: var(--card); border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .msg.assistant { align-self: flex-start; }
+  .msg.user { align-self: flex-end; background: var(--me); border-color: #24403b; }
+  .msg.note { align-self: center; max-width: 100%; font-size: 13px; color: var(--muted); background: transparent; border-style: dashed; }
+  .msg[dir="rtl"] { font-family: "Noto Nastaliq Urdu", serif; line-height: 2.25; }
+  .end { scroll-margin-bottom: 170px; }
+  .thinking { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  .composer { position: fixed; bottom: 0; left: 0; right: 0; padding: 26px 16px 14px; background: linear-gradient(transparent, var(--bg) 34%); }
+  .composer .wrap { max-width: 780px; margin: 0 auto; }
+  .row { display: flex; gap: 8px; align-items: center; background: var(--card2); border-radius: 14px; padding: 8px; }
+  textarea { flex: 1; font: inherit; color: var(--ink); border: 0; outline: none; padding: 8px 8px; resize: none; height: 42px; background: transparent; }
+  textarea::placeholder { color: var(--muted); }
+  .note { margin: 8px 2px 0; color: var(--muted); font-size: 12px; text-align: center; }
+  @media (max-width: 560px) {
+    header { align-items: flex-start; }
+    .set { grid-template-columns: 1fr 52px; } .set label { grid-column: 1 / -1; }
+    .msg { max-width: 96%; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Urdu–English Chat</h1>
-  <p class="sub">A bilingual Urdu–English assistant, fine-tuned from Qwen2.5-0.5B for a CS 417 semester project.
-    It runs entirely in your browser, so nothing you type leaves your device. As a small research model, it can get facts wrong.
-    <a href="https://github.com/zarshamwaleed/LLM_project" target="_blank" rel="noopener">Code and report on GitHub</a></p>
-  <div class="status" id="status">
-    <div id="statusText">The model is a one-time download of about 1 GB, then your browser keeps it. If the download is interrupted, reloading resumes it.</div>
-    <div class="bar" id="bar" hidden><div id="fill"></div></div>
-    <div style="margin-top:10px"><button id="loadBtn">Load the model</button></div>
-  </div>
-  <div class="examples" id="examples">
-    <button class="ghost">پاکستان کا دارالحکومت کیا ہے؟</button>
-    <button class="ghost">What is the capital of Pakistan?</button>
-    <button class="ghost">Translate to Urdu: I love reading books.</button>
-    <button class="ghost">اردو میں ترجمہ کریں: The weather is very nice today.</button>
-  </div>
-  <div id="log"></div>
-</main>
-<form id="form">
-  <div class="row">
-    <textarea id="input" placeholder="Type in Urdu or English… / اردو یا انگریزی میں لکھیں"></textarea>
-    <button id="send">Send</button>
-  </div>
-  <div class="note">Answers are generated by a small model and can be wrong. Licence: CC BY-NC-SA 4.0.</div>
-</form>
+<div id="app"></div>
+<noscript><p style="padding:24px">This demo needs JavaScript.</p></noscript>
 <script type="module">
+import React, { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import htm from "htm";
+import { BorderBeam } from "border-beam";
+import { ThinkingOrb } from "thinking-orbs";
+import { BotAvatar } from "bot-avatars";
+const html = htm.bind(React.createElement);
+
 const SYSTEM = "You are a helpful assistant who speaks Urdu and English. Reply in the same language as the user's message, unless the user asks for a translation.";
-const $ = (id) => document.getElementById(id);
-const worker = new Worker("worker.js", { type: "module" });
+const EXAMPLES = ["پاکستان کا دارالحکومت کیا ہے؟", "What is the capital of Pakistan?", "Translate to Urdu: I love reading books.", "اردو میں ترجمہ کریں: The weather is very nice today."];
 const isUrdu = (t) => /[\u0600-\u06FF]/.test(t);
-let busy = false, current = null, ready = false, loading = false, pending = null;
+const worker = new Worker("worker.js" + location.search, { type: "module" });
 
-function add(role, text) {
-  const d = document.createElement("div");
-  d.className = "msg " + role; d.textContent = text; d.dir = isUrdu(text) ? "rtl" : "ltr";
-  $("log").appendChild(d); d.scrollIntoView({ block: "end" }); return d;
+// Answer settings: kept in this browser, sent with every question.
+const DEFAULTS = { temperature: 0, top_p: 0.9, max_new_tokens: 256, repetition_penalty: 1.1 };
+function loadSettings() {
+  const s = { ...DEFAULTS };
+  try { const saved = JSON.parse(localStorage.getItem("answerSettings") || "{}"); for (const k in DEFAULTS) if (Number.isFinite(saved[k])) s[k] = saved[k]; } catch {}
+  return s;
 }
-function setBusy(on) { busy = on; $("send").disabled = on; }
+const SLIDERS = [
+  { key: "temperature", label: "Temperature", min: 0, max: 1.5, step: 0.1,
+    hint: "0 always picks the most likely word: best for facts and translation. Higher values give more varied, creative answers, but more mistakes." },
+  { key: "top_p", label: "Top-p", min: 0.1, max: 1, step: 0.05, sampling: true,
+    hint: "Used only when temperature is above 0: the model picks from the most likely words that together make up this share. Lower is safer." },
+  { key: "max_new_tokens", label: "Maximum answer length", min: 32, max: 512, step: 32, int: true,
+    hint: "In tokens (word pieces). Longer answers take longer." },
+  { key: "repetition_penalty", label: "Repetition penalty", min: 1, max: 1.5, step: 0.05,
+    hint: "Discourages repeating the same words. 1 turns it off; too high can make answers odd." },
+];
 
-function load() {
-  if (loading || ready) return;
-  loading = true; $("loadBtn").disabled = true; $("bar").hidden = false; $("status").hidden = false;
-  $("statusText").textContent = "Downloading the model…";
-  worker.postMessage({ type: "load" });
+function Settings({ settings, setSettings, disabled }) {
+  const update = (k, v) => setSettings((s) => ({ ...s, [k]: v }));
+  return html`<details class="card settings">
+    <summary>Answer settings</summary>
+    ${SLIDERS.map((f) => {
+      const off = f.sampling && settings.temperature === 0;
+      return html`<div class=${"set" + (off ? " off" : "")} key=${f.key}>
+        <label for=${f.key}>${f.label}</label>
+        <input type="range" id=${f.key} min=${f.min} max=${f.max} step=${f.step} value=${settings[f.key]} disabled=${off}
+          onInput=${(e) => update(f.key, Number(e.target.value))} />
+        <output for=${f.key}>${f.int ? settings[f.key] : Number(settings[f.key]).toFixed(2)}</output>
+        <p class="hint">${f.hint}</p>
+      </div>`;
+    })}
+    <div class="setfoot">
+      <p class="hint">Changes apply to your next question.</p>
+      <button type="button" class="ghost" onClick=${() => setSettings({ ...DEFAULTS })}>Reset to defaults</button>
+    </div>
+  </details>`;
 }
-$("loadBtn").onclick = load;
-worker.onmessage = ({ data }) => {
-  if (data.type === "progress") {
-    const pct = Math.round(100 * data.loaded / data.total);
-    $("fill").style.width = pct + "%";
-    $("statusText").textContent = `Downloading the model… ${pct}% (${(data.loaded / 1e9).toFixed(2)} of ${(data.total / 1e9).toFixed(2)} GB)` + (data.retrying ? " Connection problem, retrying…" : "") + (pending ? " Your question will be answered as soon as it has loaded." : "");
-  } else if (data.type === "preparing") {
-    $("fill").style.width = "100%"; $("statusText").textContent = "Starting the model…" + (pending ? " Your question will be answered in a moment." : "");
-  } else if (data.type === "ready") {
-    ready = true; loading = false; $("status").hidden = true; $("input").focus();
-    if (data.device !== "webgpu") add("assistant", "Your browser has no WebGPU, so a lower-quality 4-bit version is running on the CPU. Answers will be slower and less accurate, especially in Urdu. Chrome or Edge on a computer gives the best results.");
-    if (pending) { const p = pending; pending = null; ask(p); }
-  } else if (data.type === "token") {
-    current.textContent += data.text; current.dir = isUrdu(current.textContent) ? "rtl" : "ltr";
-    current.scrollIntoView({ block: "end" });
-  } else if (data.type === "done") {
-    setBusy(false); $("input").focus();
-  } else if (data.type === "error") {
-    setBusy(false); pending = null;
-    if (!ready) { loading = false; $("loadBtn").disabled = false; $("bar").hidden = true; }
-    if (current && !current.textContent) current.remove();
-    $("status").hidden = false; $("statusText").textContent = "Something went wrong: " + data.message + ". Reload the page to try again.";
-  }
-};
-function ask(text) {
-  if (busy || !text.trim()) return;
-  if (!ready) {
-    // Not loaded yet: start loading and answer this question as soon as the model is ready.
-    pending = text; load();
-    return;
-  }
-  setBusy(true); add("user", text.trim());
-  current = add("assistant", "");
-  // Each question is answered on its own: a model this small does poorly with long histories.
-  worker.postMessage({ type: "generate", messages: [{ role: "system", content: SYSTEM }, { role: "user", content: text.trim() }] });
+
+function Message({ m }) {
+  if (m.role === "assistant" && !m.text && m.streaming)
+    return html`<div class="msg assistant"><div class="thinking"><${ThinkingOrb} state="composing" size=${20} theme="dark" color="#4fd1b5" aria-label="Writing an answer" />Writing…</div></div>`;
+  return html`<div class=${"msg " + m.role} dir=${isUrdu(m.text) ? "rtl" : "ltr"}>${m.text}</div>`;
 }
-$("form").onsubmit = (e) => { e.preventDefault(); const t = $("input").value; if (!t.trim() || busy) return; $("input").value = ""; ask(t); };
-$("input").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } };
-$("examples").querySelectorAll("button").forEach((b) => b.onclick = () => ask(b.textContent));
+
+function App() {
+  const [phase, setPhase] = useState("idle"); // idle | loading | preparing | ready
+  const [progress, setProgress] = useState({ loaded: 0, total: 0, retrying: false });
+  const [error, setError] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState(null);
+  const [input, setInput] = useState("");
+  const [settings, setSettings] = useState(loadSettings);
+  const live = useRef({});
+  live.current = { phase, busy, pending, settings };
+  const endRef = useRef(null), inputRef = useRef(null);
+
+  useEffect(() => { try { localStorage.setItem("answerSettings", JSON.stringify(settings)); } catch {} }, [settings]);
+  useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [messages]);
+
+  const load = () => {
+    if (live.current.phase === "loading" || live.current.phase === "preparing" || live.current.phase === "ready") return;
+    setError(null); setPhase("loading"); live.current.phase = "loading";
+    worker.postMessage({ type: "load" });
+  };
+  const generate = (text) => {
+    setBusy(true); live.current.busy = true;
+    setMessages((m) => [...m, { id: Date.now() + "a", role: "assistant", text: "", streaming: true }]);
+    // Each question is answered on its own: a model this small does poorly with long histories.
+    worker.postMessage({ type: "generate", messages: [{ role: "system", content: SYSTEM }, { role: "user", content: text }], settings: live.current.settings });
+  };
+  const ask = (raw) => {
+    const text = raw.trim();
+    if (!text || live.current.busy || live.current.pending) return false;
+    setError(null);
+    setMessages((m) => [...m, { id: Date.now() + "u", role: "user", text }]);
+    if (live.current.phase !== "ready") { setPending(text); live.current.pending = text; load(); }
+    else generate(text);
+    return true;
+  };
+
+  useEffect(() => {
+    worker.onmessage = ({ data }) => {
+      if (data.type === "progress") { setProgress({ loaded: data.loaded, total: data.total, retrying: !!data.retrying }); }
+      else if (data.type === "preparing") { setPhase("preparing"); live.current.phase = "preparing"; }
+      else if (data.type === "ready") {
+        setPhase("ready"); live.current.phase = "ready";
+        if (data.device !== "webgpu") setMessages((m) => [...m, { id: "wasm", role: "note", text: "Your browser has no WebGPU, so a lower-quality 4-bit version is running on the CPU. Answers will be slower and less accurate, especially in Urdu. Chrome or Edge on a computer gives the best results." }]);
+        const p = live.current.pending;
+        if (p) { setPending(null); live.current.pending = null; generate(p); }
+        else inputRef.current?.focus();
+      } else if (data.type === "token") {
+        setMessages((m) => { const c = m.slice(); const last = c[c.length - 1]; c[c.length - 1] = { ...last, text: last.text + data.text }; return c; });
+      } else if (data.type === "done") {
+        setMessages((m) => m.map((x) => (x.streaming ? { ...x, streaming: false } : x)));
+        setBusy(false); live.current.busy = false; inputRef.current?.focus();
+      } else if (data.type === "error") {
+        setMessages((m) => m.filter((x) => !(x.streaming && !x.text)).map((x) => (x.streaming ? { ...x, streaming: false } : x)));
+        setBusy(false); live.current.busy = false; setPending(null); live.current.pending = null;
+        if (live.current.phase !== "ready") { setPhase("idle"); live.current.phase = "idle"; }
+        setError(data.message);
+      }
+    };
+  }, []);
+
+  const submit = (e) => { e.preventDefault(); if (ask(input)) setInput(""); };
+  const pct = progress.total ? Math.round((100 * progress.loaded) / progress.total) : 0;
+  const loadingNow = phase === "loading" || phase === "preparing";
+  let statusText;
+  if (phase === "idle") statusText = "The model is a one-time download of about 1 GB, then your browser keeps it. If the download is interrupted, reloading resumes it.";
+  else if (phase === "loading") statusText = progress.total
+    ? `Downloading the model… ${pct}% (${(progress.loaded / 1e9).toFixed(2)} of ${(progress.total / 1e9).toFixed(2)} GB)` + (progress.retrying ? " Connection problem, retrying…" : "")
+    : "Downloading the model…";
+  else if (phase === "preparing") statusText = "Starting the model…";
+  if (pending && loadingNow) statusText += phase === "preparing" ? " Your question will be answered in a moment." : " Your question will be answered as soon as it has loaded.";
+
+  const botState = phase !== "ready" ? (loadingNow ? "working" : "sleeping") : busy ? "working" : "default";
+  return html`<main>
+    <header>
+      <${BotAvatar} type="clover" size=${64} state=${botState} aria-label="Assistant" />
+      <div>
+        <h1>Urdu–English Chat</h1>
+        <p class="sub">A bilingual Urdu–English assistant, fine-tuned from Qwen2.5-0.5B for a CS 417 semester project.
+          It runs entirely in your browser, so nothing you type leaves your device. As a small research model, it can get facts wrong.
+          ${" "}<a href="https://github.com/zarshamwaleed/LLM_project" target="_blank" rel="noopener">Code and report on GitHub</a></p>
+      </div>
+    </header>
+
+    ${error && html`<div class="card status error" role="alert"><div class="grow">Something went wrong: ${error}. ${phase === "ready" ? "Try asking again." : "Try loading again, or reload the page."}</div>
+      ${phase !== "ready" && html`<button onClick=${load}>Try again</button>`}</div>`}
+
+    ${phase !== "ready" && !error && html`<${BorderBeam} active=${loadingNow} size="md" colorVariant="ocean" theme="dark" borderRadius=${16}>
+      <div class="card status" aria-live="polite">
+        ${loadingNow && html`<${ThinkingOrb} state=${phase === "preparing" ? "shaping" : "connecting"} size=${32} theme="dark" color="#4fd1b5" aria-label="Loading" />`}
+        <div class="grow">
+          <div>${statusText}</div>
+          ${loadingNow && html`<div class="bar"><div style=${{ width: (phase === "preparing" ? 100 : pct) + "%" }}></div></div>`}
+        </div>
+        ${phase === "idle" && html`<button onClick=${load}>Load the model</button>`}
+      </div>
+    <//>`}
+
+    <div class="chips">
+      ${EXAMPLES.map((t) => html`<button key=${t} class=${"ghost" + (isUrdu(t) ? " urdu" : "")} dir="auto" disabled=${busy || !!pending} onClick=${() => ask(t)}>${t}</button>`)}
+    </div>
+
+    <${Settings} settings=${settings} setSettings=${setSettings} disabled=${busy} />
+
+    <div id="log" aria-live="polite">${messages.map((m) => html`<${Message} key=${m.id} m=${m} />`)}<div class="end" ref=${endRef}></div></div>
+
+    <form class="composer" onSubmit=${submit}>
+      <div class="wrap">
+        <${BorderBeam} active=${busy} size="md" colorVariant="ocean" theme="dark" borderRadius=${14}>
+          <div class="row">
+            <textarea ref=${inputRef} value=${input} onInput=${(e) => setInput(e.target.value)}
+              onKeyDown=${(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(e); } }}
+              dir=${isUrdu(input) ? "rtl" : "auto"} aria-label="Your message"
+              placeholder="Urdu or English… / اردو یا انگریزی"></textarea>
+            <button type="submit" disabled=${busy || !!pending || !input.trim()}>Send</button>
+          </div>
+        <//>
+        <p class="note">Answers are generated by a small model and can be wrong. Licence: CC BY-NC-SA 4.0. Effects from <a href="https://libraries.dev" target="_blank" rel="noopener">libraries.dev</a> (MIT).</p>
+      </div>
+    </form>
+  </main>`;
+}
+
+createRoot(document.getElementById("app")).render(html`<${App} />`);
 </script>
 </body>
 </html>
