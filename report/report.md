@@ -1,7 +1,7 @@
 # Building a Bilingual Urdu–English Compact Language Model via Continual Pre-Training and Instruction Tuning
 
-**CS 417 Semester Project.** Zarsham Waleed (466539), Okasha Rehman (453764), Muhammad Faizan Anwar (455259),
-Muhammad Haadhee Sheeraz Mian (478359). Code: https://github.com/zarshamwaleed/LLM_project
+**CS 417 Semester Project.** Zarsham Waleed (466539), Muhammad Faizan Anwar (455259), Ahmed Raza (465607),
+Abdullah Salim Nizami (457223). Code: https://github.com/zarshamwaleed/LLM_project
 
 ## Abstract
 
