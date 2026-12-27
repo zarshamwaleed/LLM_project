@@ -1,0 +1,24 @@
+{
+ "label": "cpt_A2",
+ "model": "Qwen/Qwen2.5-0.5B",
+ "adapter": "models/cpt_A2/adapter",
+ "seq_len": 1024,
+ "sets": {
+  "urdu": {
+   "ppl": 7.0372,
+   "loss": 1.95121,
+   "tokens": 468534,
+   "blocks": 458,
+   "bits_per_byte": 1.05415,
+   "seconds": 28.2
+  },
+  "english": {
+   "ppl": 14.8677,
+   "loss": 2.69919,
+   "tokens": 379533,
+   "blocks": 371,
+   "bits_per_byte": 0.82508,
+   "seconds": 22.6
+  }
+ }
+}

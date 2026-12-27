@@ -127,7 +127,8 @@ full report: {GITHUB}.
 
 LoRA (r=64, α=128, all linear layers), merged after each stage. CPT: 1 epoch over 1,024-token packed blocks,
 lr 2e-4 cosine, 64K tokens per step. SFT: 2 epochs, lr 1e-4, loss on assistant tokens only, max 1,536 tokens.
-Trained on Kaggle T4 GPUs.
+Trained on one NVIDIA RTX 4060 (8 GB). In SFT the chat tokens <|im_start|> and <|im_end|> were also trained, so the model learns to stop.
+Judge scores below come from Claude Opus 5.5 run inside Claude Code (not through the Anthropic API), using the repo's judge prompt.
 
 ## Evaluation
 

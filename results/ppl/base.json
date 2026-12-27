@@ -1,0 +1,24 @@
+{
+ "label": "base",
+ "model": "Qwen/Qwen2.5-0.5B",
+ "adapter": null,
+ "seq_len": 1024,
+ "sets": {
+  "urdu": {
+   "ppl": 14.6205,
+   "loss": 2.68242,
+   "tokens": 468534,
+   "blocks": 458,
+   "bits_per_byte": 1.4492,
+   "seconds": 28.4
+  },
+  "english": {
+   "ppl": 14.9012,
+   "loss": 2.70144,
+   "tokens": 379533,
+   "blocks": 371,
+   "bits_per_byte": 0.82577,
+   "seconds": 23.1
+  }
+ }
+}

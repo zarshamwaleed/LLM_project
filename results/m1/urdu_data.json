@@ -60,40 +60,40 @@
  "pool": {
   "source": "A1 train.txt",
   "target_tokens": 53625000,
-  "keep_probability": 0.19251,
+  "keep_probability": 0.1941,
   "cleaning": {
-   "docs_in": 133044,
-   "bytes_in": 237102523,
-   "docs_out": 87366,
-   "bytes_out": 225506298,
+   "docs_in": 134138,
+   "bytes_in": 239638579,
+   "docs_out": 88067,
+   "bytes_out": 227945058,
    "docs_changed_by_step": {
-    "urls_emails": 205,
-    "normalize": 206,
+    "urls_emails": 207,
+    "normalize": 211,
     "broken_unicode_lines": 52,
-    "html": 13
+    "html": 16
    },
    "bytes_removed_by_step": {
-    "urls_emails": 9538,
-    "normalize": 464,
+    "urls_emails": 9709,
+    "normalize": 523,
     "broken_unicode_lines": 122992,
-    "html": 102
+    "html": 296
    },
    "docs_dropped_by_reason": {
-    "short": 44259,
-    "not_urdu": 1419
+    "short": 44641,
+    "not_urdu": 1430
    }
   },
   "dropped_after_cleaning": {
-   "eval_overlap": 316,
+   "eval_overlap": 320,
    "duplicate": 0
   },
-  "sampled_tokens_before_trim": 84729367,
-  "docs": 55259,
-  "tokens": 53570843,
-  "mean": 969.5,
-  "median": 483,
-  "p95": 2525,
-  "max": 153105
+  "sampled_tokens_before_trim": 85634467,
+  "docs": 54578,
+  "tokens": 53570482,
+  "mean": 981.5,
+  "median": 485,
+  "p95": 2554,
+  "max": 215505
  },
- "seconds": 237.0
+ "seconds": 104.6
 }

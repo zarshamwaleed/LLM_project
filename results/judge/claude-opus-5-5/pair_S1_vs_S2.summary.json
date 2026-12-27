@@ -1,0 +1,56 @@
+{
+ "a": "S1",
+ "b": "S2",
+ "judge": "claude-opus-5-5",
+ "summary": {
+  "all": {
+   "n": 60,
+   "S1_wins": 19,
+   "S2_wins": 16,
+   "ties": 25,
+   "S1_win_rate": 0.525
+  },
+  "qa/en": {
+   "n": 10,
+   "S1_wins": 4,
+   "S2_wins": 3,
+   "ties": 3,
+   "S1_win_rate": 0.55
+  },
+  "qa/ur": {
+   "n": 10,
+   "S1_wins": 4,
+   "S2_wins": 0,
+   "ties": 6,
+   "S1_win_rate": 0.7
+  },
+  "summarization/en": {
+   "n": 10,
+   "S1_wins": 2,
+   "S2_wins": 4,
+   "ties": 4,
+   "S1_win_rate": 0.4
+  },
+  "summarization/ur": {
+   "n": 10,
+   "S1_wins": 4,
+   "S2_wins": 4,
+   "ties": 2,
+   "S1_win_rate": 0.5
+  },
+  "translation/en-ur": {
+   "n": 10,
+   "S1_wins": 3,
+   "S2_wins": 3,
+   "ties": 4,
+   "S1_win_rate": 0.5
+  },
+  "translation/ur-en": {
+   "n": 10,
+   "S1_wins": 2,
+   "S2_wins": 2,
+   "ties": 6,
+   "S1_win_rate": 0.5
+  }
+ }
+}

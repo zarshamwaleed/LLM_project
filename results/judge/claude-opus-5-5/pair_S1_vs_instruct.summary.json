@@ -1,0 +1,56 @@
+{
+ "a": "S1",
+ "b": "instruct",
+ "judge": "claude-opus-5-5",
+ "summary": {
+  "all": {
+   "n": 60,
+   "S1_wins": 34,
+   "instruct_wins": 13,
+   "ties": 13,
+   "S1_win_rate": 0.675
+  },
+  "qa/en": {
+   "n": 10,
+   "S1_wins": 0,
+   "instruct_wins": 4,
+   "ties": 6,
+   "S1_win_rate": 0.3
+  },
+  "qa/ur": {
+   "n": 10,
+   "S1_wins": 9,
+   "instruct_wins": 0,
+   "ties": 1,
+   "S1_win_rate": 0.95
+  },
+  "summarization/en": {
+   "n": 10,
+   "S1_wins": 1,
+   "instruct_wins": 9,
+   "ties": 0,
+   "S1_win_rate": 0.1
+  },
+  "summarization/ur": {
+   "n": 10,
+   "S1_wins": 10,
+   "instruct_wins": 0,
+   "ties": 0,
+   "S1_win_rate": 1.0
+  },
+  "translation/en-ur": {
+   "n": 10,
+   "S1_wins": 7,
+   "instruct_wins": 0,
+   "ties": 3,
+   "S1_win_rate": 0.85
+  },
+  "translation/ur-en": {
+   "n": 10,
+   "S1_wins": 7,
+   "instruct_wins": 0,
+   "ties": 3,
+   "S1_win_rate": 0.85
+  }
+ }
+}

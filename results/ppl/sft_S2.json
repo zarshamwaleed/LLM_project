@@ -1,0 +1,24 @@
+{
+ "label": "sft_S2",
+ "model": "models/sft_S2/merged",
+ "adapter": null,
+ "seq_len": 1024,
+ "sets": {
+  "urdu": {
+   "ppl": 9.187,
+   "loss": 2.21779,
+   "tokens": 468534,
+   "blocks": 458,
+   "bits_per_byte": 1.19818,
+   "seconds": 28.4
+  },
+  "english": {
+   "ppl": 16.0592,
+   "loss": 2.77628,
+   "tokens": 379533,
+   "blocks": 371,
+   "bits_per_byte": 0.84864,
+   "seconds": 22.3
+  }
+ }
+}

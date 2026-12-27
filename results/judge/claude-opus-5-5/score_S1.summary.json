@@ -1,0 +1,86 @@
+{
+ "label": "S1",
+ "judge": "claude-opus-5-5",
+ "summary": {
+  "all": {
+   "n": 60,
+   "correctness": 1.917,
+   "fluency": 3.583,
+   "language_consistency": 4.967,
+   "instruction_following": 2.667,
+   "overall": 1.883
+  },
+  "qa/en": {
+   "n": 10,
+   "correctness": 2.6,
+   "fluency": 4.1,
+   "language_consistency": 5.0,
+   "instruction_following": 3.7,
+   "overall": 2.6
+  },
+  "qa/ur": {
+   "n": 10,
+   "correctness": 2.0,
+   "fluency": 3.0,
+   "language_consistency": 5.0,
+   "instruction_following": 2.7,
+   "overall": 2.0
+  },
+  "summarization/en": {
+   "n": 10,
+   "correctness": 1.6,
+   "fluency": 4.7,
+   "language_consistency": 5.0,
+   "instruction_following": 2.5,
+   "overall": 1.6
+  },
+  "summarization/ur": {
+   "n": 10,
+   "correctness": 1.6,
+   "fluency": 2.4,
+   "language_consistency": 5.0,
+   "instruction_following": 2.1,
+   "overall": 1.4
+  },
+  "task/qa": {
+   "n": 20,
+   "correctness": 2.3,
+   "fluency": 3.55,
+   "language_consistency": 5.0,
+   "instruction_following": 3.2,
+   "overall": 2.3
+  },
+  "task/summarization": {
+   "n": 20,
+   "correctness": 1.6,
+   "fluency": 3.55,
+   "language_consistency": 5.0,
+   "instruction_following": 2.3,
+   "overall": 1.5
+  },
+  "task/translation": {
+   "n": 20,
+   "correctness": 1.85,
+   "fluency": 3.65,
+   "language_consistency": 4.9,
+   "instruction_following": 2.5,
+   "overall": 1.85
+  },
+  "translation/en-ur": {
+   "n": 10,
+   "correctness": 1.1,
+   "fluency": 2.7,
+   "language_consistency": 4.8,
+   "instruction_following": 1.7,
+   "overall": 1.1
+  },
+  "translation/ur-en": {
+   "n": 10,
+   "correctness": 2.6,
+   "fluency": 4.6,
+   "language_consistency": 5.0,
+   "instruction_following": 3.3,
+   "overall": 2.6
+  }
+ }
+}

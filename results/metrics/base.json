@@ -4,45 +4,45 @@
    "n": 60,
    "language_consistency": 0.783,
    "truncated": 0.15,
-   "repetition": 0.0375,
-   "mean_words": 65.5,
-   "chrf": 9.94
+   "repetition": 0.0328,
+   "mean_words": 67.8,
+   "chrf": 9.86
   },
   "qa/en": {
    "n": 10,
    "language_consistency": 1.0,
    "truncated": 0.0,
-   "repetition": 0.0015,
-   "mean_words": 96.7
+   "repetition": 0.0048,
+   "mean_words": 103.1
   },
   "qa/ur": {
    "n": 10,
    "language_consistency": 0.6,
    "truncated": 0.0,
-   "repetition": 0.0226,
-   "mean_words": 33.6
+   "repetition": 0.0188,
+   "mean_words": 35.3
   },
   "summarization/en": {
    "n": 10,
    "language_consistency": 0.9,
    "truncated": 0.0,
-   "repetition": 0.0227,
-   "mean_words": 61.2
+   "repetition": 0.0038,
+   "mean_words": 60.6
   },
   "summarization/ur": {
    "n": 10,
    "language_consistency": 1.0,
    "truncated": 0.8,
    "repetition": 0.0402,
-   "mean_words": 140.8
+   "mean_words": 138.2
   },
   "translation/en-ur": {
    "n": 10,
    "language_consistency": 0.4,
    "truncated": 0.1,
-   "repetition": 0.1108,
-   "mean_words": 42.6,
-   "chrf": 7.22
+   "repetition": 0.1016,
+   "mean_words": 51.8,
+   "chrf": 7.06
   },
   "translation/ur-en": {
    "n": 10,
@@ -102,7 +102,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 8
+   "words": 6
   },
   {
    "id": "qa-ur-06",
@@ -131,8 +131,8 @@
    "detected_lang": "en",
    "lang_ok": false,
    "truncated": false,
-   "repetition": 0.1728,
-   "words": 165
+   "repetition": 0.1348,
+   "words": 181
   },
   {
    "id": "qa-ur-09",
@@ -152,7 +152,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 7
+   "words": 10
   },
   {
    "id": "qa-en-01",
@@ -172,7 +172,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 82
+   "words": 79
   },
   {
    "id": "qa-en-03",
@@ -182,7 +182,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 15
+   "words": 14
   },
   {
    "id": "qa-en-04",
@@ -191,8 +191,8 @@
    "detected_lang": "en",
    "lang_ok": true,
    "truncated": false,
-   "repetition": 0.0086,
-   "words": 119
+   "repetition": 0.0484,
+   "words": 127
   },
   {
    "id": "qa-en-05",
@@ -201,8 +201,8 @@
    "detected_lang": "en",
    "lang_ok": true,
    "truncated": false,
-   "repetition": 0.0062,
-   "words": 164
+   "repetition": 0.0,
+   "words": 186
   },
   {
    "id": "qa-en-06",
@@ -212,7 +212,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 189
+   "words": 218
   },
   {
    "id": "qa-en-07",
@@ -232,7 +232,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 65
+   "words": 43
   },
   {
    "id": "qa-en-09",
@@ -242,7 +242,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 145
+   "words": 150
   },
   {
    "id": "qa-en-10",
@@ -252,7 +252,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 111
+   "words": 137
   },
   {
    "id": "sum-ur-01",
@@ -272,7 +272,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 33
+   "words": 7
   },
   {
    "id": "sum-ur-03",
@@ -382,7 +382,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 49
+   "words": 48
   },
   {
    "id": "sum-en-04",
@@ -401,8 +401,8 @@
    "detected_lang": "ur",
    "lang_ok": false,
    "truncated": false,
-   "repetition": 0.1791,
-   "words": 70
+   "repetition": 0.0,
+   "words": 48
   },
   {
    "id": "sum-en-06",
@@ -412,7 +412,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 98
+   "words": 81
   },
   {
    "id": "sum-en-07",
@@ -432,7 +432,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 31
+   "words": 44
   },
   {
    "id": "sum-en-09",
@@ -442,7 +442,7 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 41
+   "words": 40
   },
   {
    "id": "sum-en-10",
@@ -451,8 +451,8 @@
    "detected_lang": "en",
    "lang_ok": true,
    "truncated": false,
-   "repetition": 0.0482,
-   "words": 86
+   "repetition": 0.0381,
+   "words": 108
   },
   {
    "id": "tr-en-ur-01",
@@ -472,9 +472,9 @@
    "detected_lang": "ur",
    "lang_ok": true,
    "truncated": true,
-   "repetition": 0.7421,
-   "words": 162,
-   "chrf": 5.42
+   "repetition": 0.8704,
+   "words": 165,
+   "chrf": 3.83
   },
   {
    "id": "tr-en-ur-03",
@@ -483,9 +483,9 @@
    "detected_lang": "ur",
    "lang_ok": true,
    "truncated": false,
-   "repetition": 0.3333,
-   "words": 21,
-   "chrf": 11.2
+   "repetition": 0.0,
+   "words": 11,
+   "chrf": 11.61
   },
   {
    "id": "tr-en-ur-04",
@@ -494,9 +494,9 @@
    "detected_lang": "en",
    "lang_ok": false,
    "truncated": false,
-   "repetition": 0.0323,
-   "words": 96,
-   "chrf": 1.09
+   "repetition": 0.1458,
+   "words": 147,
+   "chrf": 1.87
   },
   {
    "id": "tr-en-ur-05",
@@ -506,8 +506,8 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 5,
-   "chrf": 8.06
+   "words": 6,
+   "chrf": 9.18
   },
   {
    "id": "tr-en-ur-06",
@@ -517,8 +517,8 @@
    "lang_ok": false,
    "truncated": false,
    "repetition": 0.0,
-   "words": 40,
-   "chrf": 0.0
+   "words": 67,
+   "chrf": 3.4
   },
   {
    "id": "tr-en-ur-07",
@@ -528,8 +528,8 @@
    "lang_ok": false,
    "truncated": false,
    "repetition": 0.0,
-   "words": 32,
-   "chrf": 11.32
+   "words": 31,
+   "chrf": 5.13
   },
   {
    "id": "tr-en-ur-08",
@@ -539,8 +539,8 @@
    "lang_ok": true,
    "truncated": false,
    "repetition": 0.0,
-   "words": 9,
-   "chrf": 13.35
+   "words": 15,
+   "chrf": 14.94
   },
   {
    "id": "tr-en-ur-09",
@@ -561,8 +561,8 @@
    "lang_ok": false,
    "truncated": false,
    "repetition": 0.0,
-   "words": 19,
-   "chrf": 5.42
+   "words": 34,
+   "chrf": 4.24
   },
   {
    "id": "tr-ur-en-01",

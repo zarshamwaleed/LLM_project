@@ -1,0 +1,24 @@
+{
+ "label": "cpt_MAIN",
+ "model": "models/cpt_MAIN/merged",
+ "adapter": null,
+ "seq_len": 1024,
+ "sets": {
+  "urdu": {
+   "ppl": 5.1345,
+   "loss": 1.63599,
+   "tokens": 468534,
+   "blocks": 458,
+   "bits_per_byte": 0.88385,
+   "seconds": 29.0
+  },
+  "english": {
+   "ppl": 15.0368,
+   "loss": 2.7105,
+   "tokens": 379533,
+   "blocks": 371,
+   "bits_per_byte": 0.82853,
+   "seconds": 22.2
+  }
+ }
+}

@@ -8,15 +8,15 @@ The full plan, module list and experiment matrix are in [PLAN.md](PLAN.md).
 
 | Module | What | Status |
 |---|---|---|
-| M0 | Setup, environment, tokenizer and throughput measurements, token budgets | done (GPU benchmark: run `notebooks/kaggle_m0_benchmark.ipynb`) |
-| M1 | CPT data: cleaning, English replay, mixes, held-out eval sets | done (upload `data/export/cpt_data.zip` to Kaggle) |
+| M0 | Setup, environment, tokenizer and throughput measurements, token budgets | done |
+| M1 | CPT data: cleaning, English replay, mixes, held-out eval sets | done |
 | M2 | SFT data | done |
-| M3 | Evaluation harness + bilingual prompt set, baselines | harness done; baselines: generation local, PPL + judge pending |
-| M4 | Continual pre-training (ablation arms + main run) | code + Kaggle notebook done, smoke-tested; runs pending (Kaggle) |
-| M5 | Supervised fine-tuning (CPT→SFT and direct SFT) | code + Kaggle notebook done, smoke-tested; runs pending (Kaggle) |
-| M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | analysis code done (tested on synthetic data); waits for Kaggle results |
-| M7 | Hugging Face Hub release + Gradio demo | |
-| M8 | Technical report | draft in `report/report.md` (sections 1-4 complete; results [TBD] after Kaggle runs) |
+| M3 | Evaluation harness + bilingual prompt set, baselines | done |
+| M4 | Continual pre-training (ablation arms A1-A4 + MAIN) | done (one RTX 4060, see below) |
+| M5 | Supervised fine-tuning (S1: CPT→SFT, S2: direct SFT) | done |
+| M6 | Evaluation and analysis (RQ1, RQ2, failure cases) | done: `results/final/summary.md`, `report/figures/` |
+| M7 | Hugging Face Hub release + demo | done: 3 public model repos, plus a browser demo ([Space](https://huggingface.co/spaces/m-faizananwar/urdu-english-chat)) |
+| M8 | Technical report | done: `report/report.md`, `report/LLM_Project_Report.docx` / `.pdf`, LaTeX in `report/latex/` |
 
 ## Layout
 
@@ -137,9 +137,27 @@ python -m src.eval.judge pairwise --a S1 --b S2                                 
 The judge defaults to `claude-opus-5-5` with structured JSON output; set credentials with `ant auth login` or `ANTHROPIC_API_KEY`.
 Verdicts are cached in `results/judge/`, so reruns only pay for new items.
 
-## M4 + M5: training (Kaggle GPUs)
+## M4 + M5: training
 
-Training runs on Kaggle (2x T4, free tier); the local machine is only used for data, tests and smoke runs.
+**How the reported runs were made.** All reported runs were trained on one NVIDIA RTX 4060 (8 GB) under WSL2 Ubuntu,
+about 21 GPU hours in total. `tools/local/run_cpt_local.sh` and `tools/local/run_sft_local.sh` are the resumable runners
+used (baselines, A1-A4, MAIN, then S1, S2, generation, metrics and perplexity); they run with
+`HF_HUB_OFFLINE=1` once the base models are cached. Kaggle's 2x T4 measured only ~810 tokens/s, too slow for the 55M-token
+MAIN run within the 12-hour session limit.
+
+**Settings that matter on small GPUs** (already in the configs): perplexity batch 2 (`configs/eval.yaml`), CPT
+micro-batch 2 (`configs/cpt.yaml`) and SFT micro-batch 1 (`configs/sft.yaml`); gradient accumulation keeps the
+effective batch unchanged. Larger micro-batches overflowed 8 GB of GPU memory and slowed training several-fold.
+
+**Stop-token fix.** `configs/sft.yaml` sets `lora.trainable_tokens: [151644, 151645]` (`<|im_start|>`, `<|im_end|>`),
+passed to PEFT as `trainable_token_indices`. The base model never learned these tokens and LoRA on the projections
+alone cannot raise the `<|im_end|>` logit; without it the tuned models never stopped generating.
+
+**Judge.** The reported judge verdicts were produced by Claude Opus 5.5 agents inside Claude Code, using the exact
+prompts of `src/eval/judge.py` with model names hidden (`tools/local/judge_prep.py`), and merged into the judge's cache
+format (`tools/local/judge_merge.py`), so `python -m src.eval.judge` summarises them without API calls.
+
+The Kaggle route below still works:
 
 1. `python -m src.data.export_data` and upload `data/export/cpt_data.zip` + `sft_data.zip` as **one private Kaggle dataset**.
 2. `notebooks/kaggle_cpt.ipynb`: baseline PPL, ablation arms A1-A4, MAIN run, PPL after CPT. *Save Version* when done.
@@ -163,7 +181,7 @@ python -m src.train.sft sft.run=S2                                 # from the ba
 | Batch | 64 × 1,024 tokens per step | 32 conversations per step |
 | Length | 1,024 (packed) | ≤ 1,536, loss on assistant tokens only |
 | Epochs | 1 over the mix | 2 |
-| Precision | fp32 weights + fp16 (T4) / bf16 autocast, gradient checkpointing | same |
+| Precision | fp32 weights + bf16 autocast (fp16 on T4), gradient checkpointing | same |
 
 Each run writes `models/<run>/adapter`, `models/<run>/merged` (bf16) and `results/{cpt,sft}/<run>.json`
 (settings, validation loss before/after per language, full log history for the loss curves).
@@ -172,7 +190,7 @@ Runs resume from their last checkpoint automatically.
 ## M6: analysis
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.analysis.report     # after unzipping the Kaggle results into results/
+.\.venv\Scripts\python.exe -m src.analysis.report     # reads results/ (already committed)
 ```
 
 Writes the report figures (`report/figures/`: CPT loss curves per run, the RQ1 Urdu-vs-English perplexity trade-off,
@@ -190,6 +208,11 @@ hf auth login                              # or set HF_TOKEN (write access)
 ```
 
 Publishes the merged CPT model, the merged chat model (S1), its LoRA adapter and a Gradio Space (`app/`, CPU) whose
-`MODEL_ID` points at the chat model. Repos are created **private**; switch them to public on the Hub (or pass `--public`)
+`MODEL_ID` points at the chat model. Hugging Face now requires a PRO plan to host Gradio Spaces, so the Space step fails
+on a free account. The published demo is instead a free static Space
+([m-faizananwar/urdu-english-chat](https://huggingface.co/spaces/m-faizananwar/urdu-english-chat)) that runs an ONNX copy of the
+chat model in the browser with Transformers.js
+([m-faizananwar/qwen2.5-0.5b-urdu-english-chat-onnx](https://huggingface.co/m-faizananwar/qwen2.5-0.5b-urdu-english-chat-onnx):
+half precision for WebGPU, 4-bit fallback). Its source is in `space_app/` (React + Vite; `npm install && npm run build`, then upload `dist/` to the Space); the conversion scripts are `tools/local/onnx_fp16.py` and `tools/local/onnx_q4.py`. Repos are created **private**; switch them to public on the Hub (or pass `--public`)
 when you are ready to share. Model cards are generated from the results tables. Licence: CC BY-NC-SA 4.0
 (non-commercial training data).
